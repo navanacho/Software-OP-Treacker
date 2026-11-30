@@ -68,9 +68,10 @@ describe('endpoint de exportación de costeo', () => {
     }
   });
 
-  it('4.4 el esquema de consulta acepta solo variante costeo', () => {
+  it('4.4 el esquema de consulta acepta costeo y op, y rechaza las demás variantes', () => {
     expect(ConsultaExportacionSchema.safeParse({ variante: 'costeo' }).success).toBe(true);
-    expect(ConsultaExportacionSchema.safeParse({ variante: 'op' }).success).toBe(false);
+    expect(ConsultaExportacionSchema.safeParse({ variante: 'op' }).success).toBe(true);
+    expect(ConsultaExportacionSchema.safeParse({ variante: 'otro' }).success).toBe(false);
     expect(ConsultaExportacionSchema.safeParse({}).success).toBe(false);
     expect(
       ConsultaExportacionSchema.safeParse({ variante: 'costeo', extra: 'x' }).success,
@@ -207,7 +208,7 @@ describe('endpoint de exportación de costeo', () => {
     expect(nombreArchivoCosteo('OT-2002', '   ')).toBe('COSTEO_OT-2002_cliente.xlsx');
   });
 
-  it('4.10 la cabecera usa el nombre saneado y Swagger no ofrece la variante op', async () => {
+  it('4.10 la cabecera usa el nombre saneado y Swagger ofrece ambas variantes', async () => {
     const directorio = prepararDirectorio();
     vi.stubEnv('EXCEL_TEMPLATES_DIR', directorio);
     const app = await buildApp(
@@ -234,7 +235,7 @@ describe('endpoint de exportación de costeo', () => {
       const consulta = ruta.get.parameters.find((parametro) => parametro.in === 'query');
       const esquema = JSON.stringify(consulta?.schema);
       expect(esquema).toContain('costeo');
-      expect(esquema).not.toContain('"op"');
+      expect(esquema).toContain('"op"');
     } finally {
       await app.close();
       rmSync(directorio, { recursive: true, force: true });
@@ -273,14 +274,14 @@ describe('endpoint de exportación de costeo', () => {
     }
   });
 
-  it('4.6 TRANS variante op devuelve 422 y una OP inexistente devuelve 404', async () => {
+  it('4.6 TRANS variante inválida devuelve 422 y una OP inexistente devuelve 404', async () => {
     const directorio = prepararDirectorio();
     vi.stubEnv('EXCEL_TEMPLATES_DIR', directorio);
     const app = await buildApp(configuracionPrueba(), dependenciasConOp());
     try {
       const invalida = await app.inject({
         method: 'GET',
-        url: `/api/ops/${OP_ID}/export?variante=op`,
+        url: `/api/ops/${OP_ID}/export?variante=otro`,
       });
       expect(invalida.statusCode).toBe(422);
       expect(invalida.json().error).toBe('validation_error');

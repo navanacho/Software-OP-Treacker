@@ -17,3 +17,7 @@ function sanear(valor: string, valorPorDefecto: string): string {
 export function nombreArchivoCosteo(numeroOp: string, cliente: string): string {
   return `COSTEO_${sanear(numeroOp, 'OT')}_${sanear(cliente, 'cliente')}.xlsx`;
 }
+
+export function nombreArchivoOp(numeroOp: string, cliente: string): string {
+  return `OP_${sanear(numeroOp, 'OT')}_${sanear(cliente, 'cliente')}.xlsx`;
+}

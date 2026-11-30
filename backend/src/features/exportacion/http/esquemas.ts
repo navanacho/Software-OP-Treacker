@@ -4,7 +4,9 @@ import { ParamsOpJSONSchema, ParamsOpSchema } from '../../ordenes/http/esquemas.
 export { ParamsOpJSONSchema, ParamsOpSchema };
 export type ParamsOp = z.infer<typeof ParamsOpSchema>;
 
-export const ConsultaExportacionSchema = z.object({ variante: z.literal('costeo') }).strict();
+export const ConsultaExportacionSchema = z
+  .object({ variante: z.enum(['costeo', 'op']) })
+  .strict();
 export type ConsultaExportacion = z.infer<typeof ConsultaExportacionSchema>;
 export const ConsultaExportacionJSONSchema = z.toJSONSchema(ConsultaExportacionSchema, {
   target: 'draft-07',

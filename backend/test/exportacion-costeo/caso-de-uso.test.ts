@@ -89,6 +89,9 @@ function entradaEsperada(
       avance: 0,
     }),
     incluirMargenes,
+    codigoPlano: null,
+    descripcionPieza: 'Eje de transmisi\u00f3n',
+    fechaEntrega: '2026-03-12',
   };
 }
 

@@ -203,6 +203,10 @@ describe('C-11 modelo de planilla compartido', () => {
       'valorHora',
       'comparativa',
       'variante',
+      'codigoPlano',
+      'descripcionPieza',
+      'fechaEntrega',
+      'rutaEtapas',
     ]);
     expect(modelo.comparativa).toBe(comparativa);
   });

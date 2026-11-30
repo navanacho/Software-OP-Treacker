@@ -39,11 +39,7 @@ export function valoresCosteo(c6: string, c7: string): Readonly<Record<string, s
 }
 
 export function valoresOP(d10: string, d11: string): Readonly<Record<string, string>> {
-  return Object.fromEntries(
-    descriptorPlantilla('op')
-      .celdas.filter((celda) => celda.tipo !== 'inlineStr')
-      .map((celda) => [celda.clave, celda.referencia === 'D10' ? d10 : d11]),
-  );
+  return { cliente: d10, descripcionPieza: d11 };
 }
 
 export function piezaConContenido(

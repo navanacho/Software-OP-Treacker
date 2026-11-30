@@ -21,9 +21,24 @@ export function celdaUnica(xml: string, referencia: string): string {
   return coincidencias[0];
 }
 
+function aperturaInlineStr(apertura: string): string {
+  return apertura
+    .replace(/^<c\s+/, '')
+    .replace(/\/>$/, '')
+    .replace(/>$/, '')
+    .trim()
+    .replace(/\s+t="[^"]*"/, '');
+}
+
 export function parchearCeldaConValor(xml: string, celda: CeldaDescriptor, valor: string): string {
   const original = celdaUnica(xml, celda.referencia);
   const apertura = original.slice(0, original.indexOf('>') + 1);
+  if (celda.tipo === 'cadena' || celda.tipo === 'inlineStr') {
+    return xml.replace(
+      original,
+      `<c ${aperturaInlineStr(apertura)} t="inlineStr"><is><t>${escaparXml(valor)}</t></is></c>`,
+    );
+  }
   const contenido = `${apertura}<v>${escaparXml(valor)}</v></c>`;
 
   if (/<f(?:\s[^>]*)?>[\s\S]*<\/f><v>[\s\S]*<\/v><\/c>$/.test(original)) {
@@ -44,13 +59,10 @@ export function parchearCeldaConValor(xml: string, celda: CeldaDescriptor, valor
 export function parchearCeldaPlano(xml: string, celda: CeldaDescriptor, valor: string): string {
   const original = celdaUnica(xml, celda.referencia);
   const apertura = original.slice(0, original.indexOf('>') + 1);
-  const atributos = apertura
-    .replace(/^<c\s+/, '')
-    .replace(/\/>$/, '')
-    .replace(/>$/, '')
-    .trim();
-  const sinTipo = atributos.replace(/\s+t="[^"]*"/, '');
-  return xml.replace(original, `<c ${sinTipo} t="inlineStr"><is><t>${escaparXml(valor)}</t></is></c>`);
+  return xml.replace(
+    original,
+    `<c ${aperturaInlineStr(apertura)} t="inlineStr"><is><t>${escaparXml(valor)}</t></is></c>`,
+  );
 }
 
 export function valorPlano(plano: string | null | undefined): string {

@@ -3,10 +3,13 @@ export { comparar, desdeCadena, multiplicar, restar, sumar } from './decimal/ope
 export type {
   MaterialModeloPlanilla,
   MaterialOperativoModeloPlanilla,
+  RutaEtapaModeloPlanilla,
+  VarianteCosteoModeloPlanilla,
+  VarianteOperativaModeloPlanilla,
   EntradaModeloPlanilla,
   ModeloPlanilla,
 } from './exportacion/index.ts';
-export { construirModeloPlanilla } from './exportacion/index.ts';
+export { construirModeloPlanilla, derivarRutaEtapas, esModeloCompartido } from './exportacion/index.ts';
 export type { EstadoSalud, RespuestaSalud } from './salud/contrato.ts';
 export { RUTA_SALUD } from './salud/contrato.ts';
 export type { Configuracion } from './configuracion/contrato.ts';

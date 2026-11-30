@@ -21,7 +21,7 @@ function hash(buffer: Buffer): string {
 }
 
 function valoresOP(d10: string, d11: string): Readonly<Record<string, string>> {
-  return { '1640:D10': d10, '1640:D11': d11 };
+  return { cliente: d10, descripcionPieza: d11 };
 }
 
 function celda(piezas: PiezaZip[], referencia: string): string {
@@ -144,9 +144,9 @@ describe('patcher OOXML de A - OP-MASTER', () => {
       'A - OP-MASTER.xlsx',
     ]);
     expect(descriptores[0]?.celdas).toHaveLength(10);
-    expect(descriptores[1]?.celdas).toHaveLength(3);
-    expect(referencias).toHaveLength(13);
-    expect(new Set(referencias).size).toBe(13);
+    expect(descriptores[1]?.celdas).toHaveLength(57);
+    expect(referencias).toHaveLength(67);
+    expect(new Set(referencias).size).toBe(67);
 
     const directorioTemporal = mkdtempSync(join(tmpdir(), `velco-descriptor-${randomUUID()}-`));
     try {

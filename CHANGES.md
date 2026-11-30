@@ -21,6 +21,7 @@
 > `C-10` (`configuracion-global`) fue archivado el 2026-11-24 en `openspec/changes/archive/2026-11-24-configuracion-global/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 37 passed, 0 failed).
 > `C-11` (`desvios-y-margen-domain`) fue archivado el 2026-11-25 en `openspec/changes/archive/2026-11-25-desvios-y-margen-domain/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 40 passed, 0 failed).
 > `C-12` (`analitica-de-rentabilidad-ui`) fue archivado el 2026-11-26 en `openspec/changes/archive/2026-11-26-analitica-de-rentabilidad-ui/`; sus cuatro delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 41 passed, 0 failed).
+> `C-15` (`exportacion-op-master`) fue archivado el 2026-11-30 en `openspec/changes/archive/2026-11-30-exportacion-op-master/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 47 passed, 0 failed).
 
 ---
 
@@ -416,7 +417,7 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 ---
 
 ### [C-15] `exportacion-op-master`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completado y archivado (2026-11-30), con cinco delta specs sincronizados en `openspec/specs/`
 - **Scope**: Variante operativa de `exportOp`
   - Con `incluirMargenes: false`, el mismo modelo puro produce `A - OP-MASTER.xlsx`: datos de la orden, detalle técnico de la pieza, fechas, ruta de etapas, bloques `MATERIALES / TERCERIZADOS` con `CANTIDAD / DESCRIPCIÓN / NT N° / PO N° / REMITO / FACTURA` y horas asignadas/ejecutadas; sin rentabilidad comercial
   - Mapeo de `codigo_plano` en el rango `O7:R8` con etiqueta `ID Plano:` y valor `codigo_plano` o `S/P`. **No usar `J7:N8` (`PC N°:`)**. Bloqueo explícito: este mapeo depende de la confirmación de la plantilla en C-13/IN-08; si el spike no cierra, se reporta el bloqueo en lugar de inventar la celda
@@ -513,7 +514,7 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 | C-12 | `analitica-de-rentabilidad-ui` (archivado 2026-11-26) | 3 — Analítica | BAJO | C-11, C-10, C-05 | HU-14, HU-15, HU-16 |
 | C-13 | `excel-template-spike` (archivado 2026-11-26) | 4 — Exportación | MEDIO | C-01 | IN-08, DD-11 |
 | C-14 | `exportacion-costeo` | 4 — Exportación | MEDIO | C-11, C-13 | HU-20A |
-| C-15 | `exportacion-op-master` | 4 — Exportación | MEDIO | C-14, C-13 | HU-20B |
+| C-15 | `exportacion-op-master` (archivado 2026-11-30) | 4 — Exportación | MEDIO | C-14, C-13 | HU-20B |
 | C-16 | `descargas-y-impresion-ui` | 4 — Exportación | BAJO | C-15 | HU-20A, HU-20B |
 | C-17 | `dashboard-datos` | 5 — Dashboard y DS | MEDIO | C-08, C-11 | HU-21 |
 | C-18 | `dashboard-ui-y-design-system` | 5 — Dashboard y DS | BAJO | C-17, C-05 | HU-21, design system |

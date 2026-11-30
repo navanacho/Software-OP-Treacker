@@ -5,6 +5,7 @@ import { preValidar, validar } from '../../../shared/validacion.ts';
 import { exportOp } from '../application/exportOp.ts';
 import { generarCosteo } from '../excel/costeo.ts';
 import { puertoConfiguracionExcel, type PuertoConfiguracionExcel } from '../excel/configuracion.ts';
+import { contarFilasMaquinas, generarOp } from '../excel/op.ts';
 import {
   esErrorPlantillaNoEncontrada,
   type ErrorPlantillaNoEncontrada,
@@ -12,10 +13,11 @@ import {
 import { cargarPlantillaParaExportacion } from '../excel/exportacion.ts';
 import { mapearModeloACeldas } from '../excel/mapeo.ts';
 import { traducirErrorPlantilla } from '../excel/respuesta.ts';
-import { nombreArchivoCosteo } from './nombreDescarga.ts';
+import { nombreArchivoCosteo, nombreArchivoOp } from './nombreDescarga.ts';
 import {
   ConsultaExportacionJSONSchema,
   ConsultaExportacionSchema,
+  type ConsultaExportacion,
   ParamsOpJSONSchema,
   ParamsOpSchema,
   RespuestaErrorPlantillaJSONSchema,
@@ -23,18 +25,21 @@ import {
   RespuestaNoEncontradoJSONSchema,
 } from './esquemas.ts';
 
-const NOMBRE_PLANTILLA = 'MASTER COSTEO NUEVO.xlsx';
+const NOMBRES_PLANTILLA: Readonly<Record<ConsultaExportacion['variante'], string>> = {
+  costeo: 'MASTER COSTEO NUEVO.xlsx',
+  op: 'A - OP-MASTER.xlsx',
+};
 const TIPO_XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const CABECERA_CONTENIDO = 'content-type';
 const CABECERA_DESCARGA = 'content-disposition';
 const MENSAJE_CONFIGURACION_AUSENTE = 'EXCEL_TEMPLATES_DIR no está configurado';
 
-function traducirErrorDeConfiguracion(error: unknown): unknown {
+function traducirErrorDeConfiguracion(error: unknown, nombrePlantilla: string): unknown {
   if (error instanceof Error && error.message === MENSAJE_CONFIGURACION_AUSENTE) {
     const traducido: ErrorPlantillaNoEncontrada = {
       code: 'plantilla_no_encontrada',
-      nombrePlantilla: NOMBRE_PLANTILLA,
-      message: `No se encontró la plantilla oficial ${NOMBRE_PLANTILLA} en el directorio configurado.`,
+      nombrePlantilla,
+      message: `No se encontró la plantilla oficial ${nombrePlantilla} en el directorio configurado.`,
     };
     return traducido;
   }
@@ -50,7 +55,7 @@ export function registrarRutasExportacion(
     '/api/ops/:id/export',
     {
       schema: {
-        description: 'Descarga el costeo de una orden de trabajo desde la plantilla oficial',
+        description: 'Descarga la exportación de una orden de trabajo desde la plantilla oficial',
         tags: ['exportacion'],
         params: ParamsOpJSONSchema,
         querystring: ConsultaExportacionJSONSchema,
@@ -68,16 +73,19 @@ export function registrarRutasExportacion(
     },
     async (request, reply) => {
       const { id } = validar(ParamsOpSchema, request.params);
-      validar(ConsultaExportacionSchema, request.query);
-      const modelo = await exportOp(dependencias, id, { incluirMargenes: true });
+      const { variante } = validar(ConsultaExportacionSchema, request.query);
+      const modelo = await exportOp(dependencias, id, {
+        incluirMargenes: variante === 'costeo',
+      });
       if (modelo === null) throw new RecursoNoEncontradoError(`OP ${id} inexistente`);
+      const nombrePlantilla = NOMBRES_PLANTILLA[variante];
 
       let original: Buffer;
       try {
         const puerto = crearPuerto();
-        original = cargarPlantillaParaExportacion(puerto, NOMBRE_PLANTILLA);
+        original = cargarPlantillaParaExportacion(puerto, nombrePlantilla);
       } catch (error: unknown) {
-        const errorTraducido = traducirErrorDeConfiguracion(error);
+        const errorTraducido = traducirErrorDeConfiguracion(error, nombrePlantilla);
         if (esErrorPlantillaNoEncontrada(errorTraducido)) {
           const respuesta = traducirErrorPlantilla(errorTraducido);
           return reply
@@ -87,13 +95,26 @@ export function registrarRutasExportacion(
         }
         throw errorTraducido;
       }
-      const salida = generarCosteo(original, mapearModeloACeldas(modelo));
+
+      const mapa = mapearModeloACeldas(modelo);
+      let salida: Buffer;
+      let nombreDescarga: string;
+      if (variante === 'costeo') {
+        salida = generarCosteo(original, mapa);
+        nombreDescarga = nombreArchivoCosteo(modelo.numeroOp, modelo.cliente);
+      } else {
+        salida = generarOp(
+          original,
+          mapa,
+          modelo.variante === 'operativa' ? modelo.codigoPlano : null,
+          original,
+          contarFilasMaquinas(original),
+        );
+        nombreDescarga = nombreArchivoOp(modelo.numeroOp, modelo.cliente);
+      }
       return reply
         .header(CABECERA_CONTENIDO, TIPO_XLSX)
-        .header(
-          CABECERA_DESCARGA,
-          `attachment; filename="${nombreArchivoCosteo(modelo.numeroOp, modelo.cliente)}"`,
-        )
+        .header(CABECERA_DESCARGA, `attachment; filename="${nombreDescarga}"`)
         .send(salida);
     },
   );

@@ -1,6 +1,7 @@
 import type { Decimal } from '../decimal/operaciones.ts';
 import type { FilaComparativaPorEtapa } from '../horas/comparativa.ts';
 import type { TipoMaterial } from '../materiales/contrato.ts';
+import { TIPOS_MATERIAL } from '../materiales/contrato.ts';
 import { costoMaterialReal, costoMaterialesCotizado, margenReal } from '../margen/reglas.ts';
 
 export interface MaterialOperativoModeloPlanilla {
@@ -15,6 +16,12 @@ export interface MaterialModeloPlanilla extends MaterialOperativoModeloPlanilla 
   readonly costoUnitarioReal: Decimal | null;
 }
 
+export interface RutaEtapaModeloPlanilla {
+  readonly nombreEtapa: string;
+  readonly horasVendidas: Decimal;
+  readonly horasReales: Decimal;
+}
+
 export interface EntradaModeloPlanilla {
   readonly cliente: string;
   readonly numeroOp: string;
@@ -25,6 +32,9 @@ export interface EntradaModeloPlanilla {
   readonly montoVendido: Decimal;
   readonly comparativa: readonly FilaComparativaPorEtapa[];
   readonly incluirMargenes: boolean;
+  readonly codigoPlano?: string | null;
+  readonly descripcionPieza?: string;
+  readonly fechaEntrega?: string;
 }
 
 interface CamposComunesModelo {
@@ -49,9 +59,97 @@ type VarianteCosteoModelo = CamposComunesModelo & {
 type VarianteOperativaModelo = CamposComunesModelo & {
   readonly variante: 'operativa';
   readonly materiales: readonly MaterialOperativoModeloPlanilla[];
+  readonly codigoPlano: string | null;
+  readonly descripcionPieza: string;
+  readonly fechaEntrega: string;
+  readonly rutaEtapas: readonly RutaEtapaModeloPlanilla[];
 };
 
+export type VarianteCosteoModeloPlanilla = VarianteCosteoModelo;
+export type VarianteOperativaModeloPlanilla = VarianteOperativaModelo;
 export type ModeloPlanilla = VarianteCosteoModelo | VarianteOperativaModelo;
+
+const CLAVES_PROHIBIDAS_MODELO = new Set(['codigo_plano', 'montoVendido']);
+
+const CLAVES_PROHIBIDAS_OPERATIVA = new Set([
+  'costoUnitarioReal',
+  'costoTotalReal',
+  'costos',
+  'margenReal',
+]);
+
+const COORDENADA_CELDA = /^[A-Z]+\d+$/;
+
+function esClaveProhibida(clave: string, variante: ModeloPlanilla['variante']): boolean {
+  return (
+    COORDENADA_CELDA.test(clave) ||
+    CLAVES_PROHIBIDAS_MODELO.has(clave) ||
+    (variante === 'operativa' && CLAVES_PROHIBIDAS_OPERATIVA.has(clave))
+  );
+}
+
+function esObjeto(valor: unknown): valor is Record<string, unknown> {
+  return typeof valor === 'object' && valor !== null && !Array.isArray(valor);
+}
+
+function esDecimal(valor: unknown): valor is Decimal {
+  return typeof valor === 'string' && /^-?\d+(?:\.\d+)?$/.test(valor);
+}
+
+function esTipoMaterial(valor: unknown): valor is TipoMaterial {
+  return typeof valor === 'string' && TIPOS_MATERIAL.some((tipo) => tipo === valor);
+}
+
+function esUnidad(valor: unknown): boolean {
+  return valor === null || typeof valor === 'string';
+}
+
+function esFilaComparativa(valor: unknown): boolean {
+  return (
+    esObjeto(valor) &&
+    typeof valor.etapaId === 'string' &&
+    typeof valor.nombreEtapa === 'string' &&
+    esDecimal(valor.horasVendidas) &&
+    esDecimal(valor.horasReales)
+  );
+}
+
+function esRutaEtapas(valor: unknown): valor is readonly RutaEtapaModeloPlanilla[] {
+  return (
+    Array.isArray(valor) &&
+    valor.every(
+      (etapa) =>
+        esObjeto(etapa) &&
+        typeof etapa.nombreEtapa === 'string' &&
+        esDecimal(etapa.horasVendidas) &&
+        esDecimal(etapa.horasReales),
+    )
+  );
+}
+
+function esMaterialOperativo(valor: unknown): boolean {
+  return (
+    esObjeto(valor) &&
+    esTipoMaterial(valor.tipo) &&
+    typeof valor.descripcion === 'string' &&
+    esDecimal(valor.cantidad) &&
+    esUnidad(valor.unidad) &&
+    !('costoUnitarioCotizado' in valor) &&
+    !('costoUnitarioReal' in valor)
+  );
+}
+
+function esMaterialCosteo(valor: unknown): boolean {
+  return (
+    esObjeto(valor) &&
+    esTipoMaterial(valor.tipo) &&
+    typeof valor.descripcion === 'string' &&
+    esDecimal(valor.cantidad) &&
+    esUnidad(valor.unidad) &&
+    esDecimal(valor.costoUnitarioCotizado) &&
+    (valor.costoUnitarioReal === null || esDecimal(valor.costoUnitarioReal))
+  );
+}
 
 function camposComunes<TMateriales extends readonly (MaterialModeloPlanilla | MaterialOperativoModeloPlanilla)[]>(
   entrada: EntradaModeloPlanilla,
@@ -68,6 +166,47 @@ function camposComunes<TMateriales extends readonly (MaterialModeloPlanilla | Ma
   };
 }
 
+export function derivarRutaEtapas(
+  comparativa: readonly FilaComparativaPorEtapa[],
+): readonly RutaEtapaModeloPlanilla[] {
+  return comparativa.map(({ nombreEtapa, horasVendidas, horasReales }) => ({
+    nombreEtapa,
+    horasVendidas,
+    horasReales,
+  }));
+}
+
+export function esModeloCompartido(valor: unknown): valor is ModeloPlanilla {
+  if (!esObjeto(valor)) return false;
+  const variante = valor.variante;
+  if (variante !== 'costeo' && variante !== 'operativa') return false;
+  if (Object.keys(valor).some((clave) => esClaveProhibida(clave, variante))) return false;
+  if (typeof valor.cliente !== 'string' || typeof valor.numeroOp !== 'string') return false;
+  if (!esDecimal(valor.horasVendidas) || !esDecimal(valor.horasReales) || !esDecimal(valor.valorHora)) return false;
+  if (!Array.isArray(valor.comparativa) || !Array.isArray(valor.materiales)) return false;
+  if (!valor.comparativa.every(esFilaComparativa)) return false;
+
+  if (variante === 'operativa') {
+    return (
+      (valor.codigoPlano === null || typeof valor.codigoPlano === 'string') &&
+      typeof valor.descripcionPieza === 'string' &&
+      typeof valor.fechaEntrega === 'string' &&
+      esRutaEtapas(valor.rutaEtapas) &&
+      valor.materiales.every(esMaterialOperativo)
+    );
+  }
+
+  if (
+    !esObjeto(valor.costos) ||
+    !esDecimal(valor.costos.costoMaterialesCotizado) ||
+    !esDecimal(valor.costos.costoMaterialesReal) ||
+    !esDecimal(valor.margenReal)
+  ) {
+    return false;
+  }
+  return valor.materiales.every(esMaterialCosteo);
+}
+
 export function construirModeloPlanilla(entrada: EntradaModeloPlanilla): ModeloPlanilla {
   if (!entrada.incluirMargenes) {
     const materiales = entrada.materiales.map(({ tipo, descripcion, cantidad, unidad }) => ({
@@ -76,7 +215,14 @@ export function construirModeloPlanilla(entrada: EntradaModeloPlanilla): ModeloP
       cantidad,
       unidad,
     }));
-    return { ...camposComunes(entrada, materiales), variante: 'operativa' };
+    return {
+      ...camposComunes(entrada, materiales),
+      variante: 'operativa',
+      codigoPlano: entrada.codigoPlano ?? null,
+      descripcionPieza: entrada.descripcionPieza ?? '',
+      fechaEntrega: entrada.fechaEntrega ?? '',
+      rutaEtapas: derivarRutaEtapas(entrada.comparativa),
+    };
   }
   const costoMaterialesReal = costoMaterialReal(entrada.materiales);
   return {

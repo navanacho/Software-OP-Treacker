@@ -64,5 +64,8 @@ export async function exportOp(
       avance: calcularAvance(etapas),
     }),
     incluirMargenes: opciones.incluirMargenes,
+    codigoPlano: orden.codigoPlano,
+    descripcionPieza: orden.descripcionPieza,
+    fechaEntrega: orden.fechaEntrega,
   });
 }

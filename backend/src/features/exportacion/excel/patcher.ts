@@ -24,6 +24,7 @@ export function parchearPlantilla(
     const esCeldaDelPlano = descriptor.rangoPlano?.celda === celda.referencia && celda.tipo === 'inlineStr';
     const valor = esCeldaDelPlano ? valorPlano(plano) : valores[celda.clave];
     if (valor === undefined) {
+      if (id === 'op') continue;
       throw new Error(`falta el valor de BD para ${celda.clave}`);
     }
     xmlPorPieza.set(

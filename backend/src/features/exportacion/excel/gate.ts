@@ -1,5 +1,13 @@
 import {
+  gruposShared,
+  podarEntradasCalcChain,
+  referenciasFormulasPerdidas,
+  tieneFormula,
+} from './calculo';
+import {
   descriptorPlantilla,
+  PIEZA_CALCCHAIN_OP,
+  PIEZA_HOJA_OP,
   type IdPlantilla,
 } from './inventario';
 import {
@@ -118,7 +126,11 @@ export function compararConDiffControlado(
   salida: Buffer,
 ): InformeGateControlado {
   const descriptor = descriptorPlantilla(id);
-  const base = compararPiezas(original, salida, descriptor.piezasAutorizadas());
+  const permitidas = [
+    ...descriptor.piezasAutorizadas(),
+    ...(descriptor.piezasDerivadas?.() ?? []),
+  ];
+  const base = compararPiezas(original, salida, permitidas);
   const piezasOriginales = leerZip(original);
   const piezasResultantes = leerZip(salida);
   const nombres = new Set([
@@ -195,6 +207,69 @@ export function compararConDiffControlado(
     diferencias,
     diferenciasNoAutorizadas,
   };
+}
+
+const NUMERO_OOXML = /^-?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?$/;
+
+function referenciasCalcChain(xml: string): string[] {
+  return [...xml.matchAll(/<c r="([^"]+)"[^>]*(?:\/>|>\s*<\/c>)/g)].map(
+    (coincidencia) => coincidencia[1] ?? '',
+  );
+}
+
+export function verificarInvariantesCalculoOp(original: Buffer, salida: Buffer): void {
+  const motivos: string[] = [];
+  const piezasOriginales = leerZip(original);
+  const piezasResultantes = leerZip(salida);
+  const hojaOriginal = contenidoPieza(piezasOriginales, PIEZA_HOJA_OP) ?? '';
+  const hojaResultante = contenidoPieza(piezasResultantes, PIEZA_HOJA_OP) ?? '';
+  const calcChainOriginal = contenidoPieza(piezasOriginales, PIEZA_CALCCHAIN_OP) ?? '';
+  const calcChainResultante = contenidoPieza(piezasResultantes, PIEZA_CALCCHAIN_OP) ?? '';
+  const celdas = mapaCeldas(hojaResultante);
+
+  const conFormula = new Set(
+    [...celdas].filter(([, celda]) => tieneFormula(celda)).map(([referencia]) => referencia),
+  );
+  for (const referencia of referenciasCalcChain(calcChainResultante)) {
+    if (!conFormula.has(referencia)) {
+      motivos.push(
+        `pieza=${PIEZA_CALCCHAIN_OP} referencia=${referencia} sin <f> en ${PIEZA_HOJA_OP}`,
+      );
+    }
+  }
+
+  for (const grupo of gruposShared(hojaResultante)) {
+    if (grupo.maestro === undefined && grupo.miembros.length > 0) {
+      const referencia = grupo.miembros[0] ?? '';
+      motivos.push(
+        `pieza=${PIEZA_HOJA_OP} referencia=${referencia} fórmula compartida sin maestro si=${grupo.si}`,
+      );
+    }
+  }
+
+  for (const [referencia, celda] of celdas) {
+    if (tieneFormula(celda)) continue;
+    const atributos = celda.slice(0, celda.indexOf('>'));
+    if (/\bt="str"/.test(atributos)) {
+      motivos.push(`pieza=${PIEZA_HOJA_OP} referencia=${referencia} texto sin <f> con t="str"`);
+      continue;
+    }
+    if (/\bt="/.test(atributos)) continue;
+    const valor = celda.match(/<v>([\s\S]*?)<\/v>/)?.[1];
+    if (valor !== undefined && !NUMERO_OOXML.test(valor)) {
+      motivos.push(`pieza=${PIEZA_HOJA_OP} referencia=${referencia} texto sin <f> ni tipo`);
+    }
+  }
+
+  const perdidas = referenciasFormulasPerdidas(hojaOriginal, hojaResultante);
+  const calcChainEsperada = podarEntradasCalcChain(calcChainOriginal, perdidas);
+  if (calcChainResultante !== calcChainEsperada) {
+    motivos.push(`pieza=${PIEZA_CALCCHAIN_OP} mutación no derivada de la poda autorizada`);
+  }
+
+  if (motivos.length > 0) {
+    throw new Error(`invariantes de cálculo de OP no conformes: ${motivos.join('; ')}`);
+  }
 }
 
 export function verificarTextoPlano(

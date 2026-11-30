@@ -10,7 +10,12 @@ export type { CeldaDescriptor, DescriptorPlantilla, IdPlantilla, TipoCelda } fro
 export { descriptorPlantilla } from './inventario';
 export type { ValoresCelda } from './patcher';
 export { parchearPlantilla } from './patcher';
-export { FILAS_MATERIALES_COSTEO } from './inventario';
+export {
+  FILAS_MATERIALES_COSTEO,
+  FILAS_MATERIALES_OP,
+  FILAS_MANO_OBRA_OP,
+  FILAS_MAQUINAS_OP,
+} from './inventario';
 export {
   ID_COSTEO_C14,
   exigirGateConforme,
@@ -21,6 +26,12 @@ export {
 } from './costeo';
 export type { InformeGateControlado } from './gate';
 export { compararConDiffControlado } from './gate';
+export {
+  exigirGateOp,
+  generarOp,
+  validarLimitesOp,
+  valoresOp,
+} from './op';
 export type { PiezaZip } from './zip';
 export { hashDatos, leerZip, escribirZip } from './zip';
 export type { ErrorPlantillaNoEncontrada } from './errores';

@@ -23,6 +23,7 @@ export interface DescriptorPlantilla {
   celdas: readonly CeldaDescriptor[];
   hojas: () => ReadonlyArray<readonly [string, string]>;
   piezasAutorizadas: () => readonly string[];
+  piezasDerivadas?: () => readonly string[];
   rangoPlano?: DescriptorRangoPlano;
 }
 
@@ -95,7 +96,15 @@ const celdasCosteoC14: readonly CeldaDescriptor[] = [
   { hoja: '1', pieza: piezaHojaUnoCosteo, referencia: 'R59', clave: 'costos.costoMaterialesReal', tipo: 'numerico' },
 ];
 
-const hojasOP: ReadonlyArray<readonly [string, string]> = [['1640', 'xl/worksheets/sheet1.xml']];
+export const FILAS_MATERIALES_OP = 16;
+export const FILAS_MANO_OBRA_OP = 10;
+export const FILAS_MAQUINAS_OP = 17;
+
+export const PIEZA_HOJA_OP = 'xl/worksheets/sheet1.xml';
+export const PIEZA_CALCCHAIN_OP = 'xl/calcChain.xml';
+
+const piezaHojaOP = PIEZA_HOJA_OP;
+const hojasOP: ReadonlyArray<readonly [string, string]> = [['1640', piezaHojaOP]];
 
 const rangoPlanoOP: DescriptorRangoPlano = {
   celda: 'O7',
@@ -103,6 +112,50 @@ const rangoPlanoOP: DescriptorRangoPlano = {
   tipo: 'inlineStr',
   alternativa: { rango: 'J7:N8', texto: 'PC N°: ' },
 };
+
+const celdasOP: readonly CeldaDescriptor[] = [
+  { hoja: '1640', pieza: piezaHojaOP, referencia: 'D7', clave: 'numeroOp', tipo: 'cadena' },
+  { hoja: '1640', pieza: piezaHojaOP, referencia: 'D10', clave: 'cliente', tipo: 'cadena' },
+  { hoja: '1640', pieza: piezaHojaOP, referencia: 'D11', clave: 'descripcionPieza', tipo: 'cadena' },
+  { hoja: '1640', pieza: piezaHojaOP, referencia: 'O10', clave: 'fechaEntrega', tipo: 'cadena' },
+  {
+    hoja: '1640',
+    pieza: piezaHojaOP,
+    referencia: rangoPlanoOP.celda,
+    clave: `1640:${rangoPlanoOP.celda}`,
+    tipo: rangoPlanoOP.tipo,
+  },
+  ...Array.from({ length: FILAS_MANO_OBRA_OP }, (_, indice): CeldaDescriptor => ({
+    hoja: '1640',
+    pieza: piezaHojaOP,
+    referencia: `D${17 + indice}`,
+    clave: `rutaEtapas.${indice}.nombreEtapa`,
+    tipo: 'inlineStr',
+  })),
+  ...Array.from({ length: FILAS_MANO_OBRA_OP }, (_, indice): CeldaDescriptor => ({
+    hoja: '1640',
+    pieza: piezaHojaOP,
+    referencia: `Q${17 + indice}`,
+    clave: `rutaEtapas.${indice}.horasReales`,
+    tipo: 'numerico',
+  })),
+  ...Array.from({ length: FILAS_MATERIALES_OP }, (_, indice): readonly CeldaDescriptor[] => [
+    {
+      hoja: '1640',
+      pieza: piezaHojaOP,
+      referencia: `C${49 + indice}`,
+      clave: `materiales.${indice}.cantidad`,
+      tipo: 'numerico',
+    },
+    {
+      hoja: '1640',
+      pieza: piezaHojaOP,
+      referencia: `D${49 + indice}`,
+      clave: `materiales.${indice}.descripcion`,
+      tipo: 'inlineStr',
+    },
+  ]).flat(),
+];
 
 const descriptors: Readonly<Record<IdPlantilla, DescriptorPlantilla>> = {
   costeo: {
@@ -125,19 +178,10 @@ const descriptors: Readonly<Record<IdPlantilla, DescriptorPlantilla>> = {
   op: {
     id: 'op',
     archivo: 'A - OP-MASTER.xlsx',
-    celdas: [
-      { hoja: '1640', pieza: 'xl/worksheets/sheet1.xml', referencia: 'D10', clave: '1640:D10', tipo: 'cadena' },
-      { hoja: '1640', pieza: 'xl/worksheets/sheet1.xml', referencia: 'D11', clave: '1640:D11', tipo: 'cadena' },
-      {
-        hoja: '1640',
-        pieza: 'xl/worksheets/sheet1.xml',
-        referencia: rangoPlanoOP.celda,
-        clave: `1640:${rangoPlanoOP.celda}`,
-        tipo: rangoPlanoOP.tipo,
-      },
-    ],
+    celdas: celdasOP,
     hojas: () => hojasOP,
     piezasAutorizadas: () => hojasOP.map(([, pieza]) => pieza),
+    piezasDerivadas: () => [PIEZA_CALCCHAIN_OP],
     rangoPlano: rangoPlanoOP,
   },
 };
