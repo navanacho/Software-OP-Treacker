@@ -21,6 +21,7 @@
 > `C-10` (`configuracion-global`) fue archivado el 2026-11-24 en `openspec/changes/archive/2026-11-24-configuracion-global/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 37 passed, 0 failed).
 > `C-11` (`desvios-y-margen-domain`) fue archivado el 2026-11-25 en `openspec/changes/archive/2026-11-25-desvios-y-margen-domain/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 40 passed, 0 failed).
 > `C-12` (`analitica-de-rentabilidad-ui`) fue archivado el 2026-11-26 en `openspec/changes/archive/2026-11-26-analitica-de-rentabilidad-ui/`; sus cuatro delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 41 passed, 0 failed).
+> `C-13` (`excel-template-spike`) fue archivado el 2026-11-26 en `openspec/changes/archive/2026-11-26-excel-template-spike/`; `C-14` (`exportacion-costeo`) fue archivado el 2026-11-27 en `openspec/changes/archive/2026-11-27-exportacion-costeo/`. Ambos tienen sus delta specs sincronizados en `openspec/specs/`.
 > `C-15` (`exportacion-op-master`) fue archivado el 2026-11-30 en `openspec/changes/archive/2026-11-30-exportacion-op-master/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 47 passed, 0 failed).
 
 ---
@@ -513,7 +514,7 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 | C-11 | `desvios-y-margen-domain` (archivado 2026-11-25) | 3 — Analítica | MEDIO | C-08, C-03 | HU-14, HU-15, HU-16 |
 | C-12 | `analitica-de-rentabilidad-ui` (archivado 2026-11-26) | 3 — Analítica | BAJO | C-11, C-10, C-05 | HU-14, HU-15, HU-16 |
 | C-13 | `excel-template-spike` (archivado 2026-11-26) | 4 — Exportación | MEDIO | C-01 | IN-08, DD-11 |
-| C-14 | `exportacion-costeo` | 4 — Exportación | MEDIO | C-11, C-13 | HU-20A |
+| C-14 | `exportacion-costeo` (archivado 2026-11-27) | 4 — Exportación | MEDIO | C-11, C-13 | HU-20A |
 | C-15 | `exportacion-op-master` (archivado 2026-11-30) | 4 — Exportación | MEDIO | C-14, C-13 | HU-20B |
 | C-16 | `descargas-y-impresion-ui` | 4 — Exportación | BAJO | C-15 | HU-20A, HU-20B |
 | C-17 | `dashboard-datos` | 5 — Dashboard y DS | MEDIO | C-08, C-11 | HU-21 |
@@ -521,4 +522,4 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 
 **Total**: 18 changes en 6 fases. **Gates**: 14. **Camino crítico**: 11 changes con dos terminales obligatorias (`C-16` y `C-18`).
 
-**Siguientes changes disponibles**: `C-17` (`dashboard-datos`, GATE 10, depende de `C-08` y `C-11`, ya archivados). No hay changes activos (`openspec list --json` → `{"changes":[]}`). `C-17`/`C-18` permanecen registrados sin propuesta hasta su momento; `C-18` sigue esperando a que `C-17` se archive.
+**Siguientes changes disponibles**: `C-16` (`descargas-y-impresion-ui`, GATE 13, depende de `C-15`, ya archivado) y `C-17` (`dashboard-datos`, GATE 10, depende de `C-08` y `C-11`, ya archivados). No hay changes activos (`openspec list --json` → `{"changes":[]}`). `C-17`/`C-18` permanecen registrados sin propuesta hasta su momento; `C-18` sigue esperando a que `C-17` se archive.
