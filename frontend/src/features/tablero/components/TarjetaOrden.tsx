@@ -2,6 +2,8 @@
 import { Link, useInRouterContext } from 'react-router-dom';
 import type { EstadoSemaforo, TarjetaOrdenDTO } from '@velco/domain';
 import { BadgePlano } from '../../ordenes/components/BadgePlano.tsx';
+import { BotonesDescargaOp } from '../../exportacion/BotonesDescargaOp.tsx';
+import type { VarianteExportacion } from '../../exportacion/hooks/useDescargarExportacion.ts';
 import { formatearPorcentaje } from '../../../shared/domain-client/formatoDecimal.ts';
 import estilos from './TarjetaOrden.module.css';
 
@@ -22,9 +24,12 @@ function anchoTermometro(porcentaje: string | null): string {
 interface Props {
   tarjeta: TarjetaOrdenDTO;
   onAlternarEtapa: (ordenId: string, etapaId: string, completada: boolean) => void;
+  onDescargar?: ((variante: VarianteExportacion) => void) | undefined;
+  descargando?: boolean | undefined;
+  errorDescarga?: string | null | undefined;
 }
 
-export function TarjetaOrden({ tarjeta, onAlternarEtapa }: Props) {
+export function TarjetaOrden({ tarjeta, onAlternarEtapa, onDescargar, descargando, errorDescarga }: Props) {
   const estado: EstadoSemaforo = tarjeta.semaforo;
   const enRouter = useInRouterContext();
   const consumoFormateado = formatearPorcentaje(tarjeta.porcentajeConsumo);
@@ -80,6 +85,11 @@ export function TarjetaOrden({ tarjeta, onAlternarEtapa }: Props) {
         {enRouter
           ? <Link to={rutaCargarHoras}>Cargar horas</Link>
           : <a href={rutaCargarHoras}>Cargar horas</a>}
+      <BotonesDescargaOp
+        onDescargar={onDescargar ?? (() => undefined)}
+        descargando={descargando}
+        error={errorDescarga}
+      />
     </article>
   );
 }

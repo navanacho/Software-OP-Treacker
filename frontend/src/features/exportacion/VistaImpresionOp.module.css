@@ -1,0 +1,60 @@
+.contenedor {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.boton {
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+}
+
+.hoja {
+  display: none;
+}
+
+.cabecera {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.cabecera div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tabla {
+  border-collapse: collapse;
+}
+
+.materiales {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+@media print {
+  .acciones {
+    display: none;
+  }
+
+  .hoja {
+    display: block;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 1rem;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .hoja,
+  .hoja * {
+    visibility: visible;
+  }
+}

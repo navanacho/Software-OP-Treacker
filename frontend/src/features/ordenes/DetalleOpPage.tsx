@@ -4,6 +4,10 @@ import { useOrden } from './hooks/useOrden.ts';
 import { AnalisisRentabilidad } from './components/AnalisisRentabilidad.tsx';
 import { BadgePlano } from './components/BadgePlano.tsx';
 import { SeccionHoras } from './components/SeccionHoras.tsx';
+import { BotonesDescargaOp } from '../exportacion/BotonesDescargaOp.tsx';
+import { proyectarVistaImpresion } from '../exportacion/modeloVistaImpresion.ts';
+import { useDescargarExportacion } from '../exportacion/hooks/useDescargarExportacion.ts';
+import { VistaImpresionOp } from '../exportacion/VistaImpresionOp.tsx';
 import estilos from './DetalleOpPage.module.css';
 
 interface Props {
@@ -16,6 +20,7 @@ export function DetalleOpPage({ ordenId }: Props) {
   const { data, isLoading, isError } = useOrden(ordenId);
   const [parametros] = useSearchParams();
   const [pestana, setPestana] = useState<Pestana>('detalle');
+  const descarga = useDescargarExportacion();
 
   if (isLoading) {
     return <main data-testid="detalle-op-page" className={estilos.pagina}><p>Cargando orden...</p></main>;
@@ -98,12 +103,18 @@ export function DetalleOpPage({ ordenId }: Props) {
             </ul>
           </section>
           <Link to={`/ops/${ordenId}/editar`}>Editar</Link>
+          <BotonesDescargaOp
+            onDescargar={(variante) => { void descarga.descargar(ordenId, variante); }}
+            descargando={descarga.descargando}
+            error={descarga.error}
+          />
         </div>
       ) : (
         <div role="tabpanel" id="panel-analisis" aria-labelledby="pestana-analisis" className={estilos.contenido}>
           <AnalisisRentabilidad detalle={data} />
         </div>
       )}
+      <VistaImpresionOp vista={proyectarVistaImpresion(data)} />
     </main>
   );
 }

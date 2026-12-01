@@ -1,0 +1,22 @@
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.boton {
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+}
+
+.boton:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #b3261e;
+}

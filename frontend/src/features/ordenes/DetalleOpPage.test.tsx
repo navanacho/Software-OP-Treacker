@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import type { ReactNode } from 'react';
@@ -53,10 +53,10 @@ describe('DetalleOpPage (spec detalle-op-ui, D7)', () => {
   it('muestra cabecera, badge, etapas, horas y materiales del DTO', async () => {
     vi.stubGlobal('fetch', fetchDetalle(crearDetalle({ id: ordenId, horasRealesTotales: '3.00' })));
     renderCon(<DetalleOpPage ordenId={ordenId} />);
-    expect(await screen.findByText(/1871/)).toBeDefined();
+    expect(within(await screen.findByTestId('detalle-op-cabecera')).getByText(/1871/)).toBeDefined();
     expect(screen.getByTestId('badge-plano').textContent).toBe('Plano: PL-2026-045');
     expect(screen.getByText(/7\.50/)).toBeDefined();
-    expect(screen.getByText(/Acero/)).toBeDefined();
+    expect(within(screen.getByRole('region', { name: 'Materiales' })).getByText(/Acero/)).toBeDefined();
     expect(screen.getByText('Horas reales').parentElement?.textContent).toContain('3.00');
   });
 

@@ -23,6 +23,7 @@
 > `C-12` (`analitica-de-rentabilidad-ui`) fue archivado el 2026-11-26 en `openspec/changes/archive/2026-11-26-analitica-de-rentabilidad-ui/`; sus cuatro delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 41 passed, 0 failed).
 > `C-13` (`excel-template-spike`) fue archivado el 2026-11-26 en `openspec/changes/archive/2026-11-26-excel-template-spike/`; `C-14` (`exportacion-costeo`) fue archivado el 2026-11-27 en `openspec/changes/archive/2026-11-27-exportacion-costeo/`. Ambos tienen sus delta specs sincronizados en `openspec/specs/`.
 > `C-15` (`exportacion-op-master`) fue archivado el 2026-11-30 en `openspec/changes/archive/2026-11-30-exportacion-op-master/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 47 passed, 0 failed).
+> `C-16` (`descargas-y-impresion-ui`) fue archivado el 2026-12-01 en `openspec/changes/archive/2026-12-01-descargas-y-impresion-ui/`; sus tres delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 48 passed, 0 failed).
 
 ---
 
@@ -437,7 +438,7 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 ---
 
 ### [C-16] `descargas-y-impresion-ui`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completado y archivado (2026-12-01), con tres delta specs sincronizados en `openspec/specs/`
 - **Scope**: Superficie de descarga e impresión
   - Botones "Costeo" y "OP" en tarjeta y detalle; el nombre del archivo lo define `Content-Disposition`, sin exponer rutas del servidor
   - Vista de impresión/PDF de la OP con estilos de impresión y sin importes, accesible desde el detalle
@@ -516,10 +517,10 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 | C-13 | `excel-template-spike` (archivado 2026-11-26) | 4 — Exportación | MEDIO | C-01 | IN-08, DD-11 |
 | C-14 | `exportacion-costeo` (archivado 2026-11-27) | 4 — Exportación | MEDIO | C-11, C-13 | HU-20A |
 | C-15 | `exportacion-op-master` (archivado 2026-11-30) | 4 — Exportación | MEDIO | C-14, C-13 | HU-20B |
-| C-16 | `descargas-y-impresion-ui` | 4 — Exportación | BAJO | C-15 | HU-20A, HU-20B |
+| C-16 | `descargas-y-impresion-ui` (archivado 2026-12-01) | 4 — Exportación | BAJO | C-15 | HU-20A, HU-20B |
 | C-17 | `dashboard-datos` | 5 — Dashboard y DS | MEDIO | C-08, C-11 | HU-21 |
 | C-18 | `dashboard-ui-y-design-system` | 5 — Dashboard y DS | BAJO | C-17, C-05 | HU-21, design system |
 
 **Total**: 18 changes en 6 fases. **Gates**: 14. **Camino crítico**: 11 changes con dos terminales obligatorias (`C-16` y `C-18`).
 
-**Siguientes changes disponibles**: `C-16` (`descargas-y-impresion-ui`, GATE 13, depende de `C-15`, ya archivado) y `C-17` (`dashboard-datos`, GATE 10, depende de `C-08` y `C-11`, ya archivados). No hay changes activos (`openspec list --json` → `{"changes":[]}`). `C-17`/`C-18` permanecen registrados sin propuesta hasta su momento; `C-18` sigue esperando a que `C-17` se archive.
+**Siguientes changes disponibles**: `C-17` (`dashboard-datos`, GATE 10, depende de `C-08` y `C-11`, ya archivados). `C-15` y `C-16` están completados y archivados. No hay changes activos (`openspec list --json` → `{"changes":[]}`). `C-17`/`C-18` permanecen registrados sin propuesta hasta su momento; `C-18` sigue esperando a que `C-17` se archive.

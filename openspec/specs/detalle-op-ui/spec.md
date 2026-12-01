@@ -38,7 +38,7 @@ El detalle DEBE (SHALL) ofrecer una acción *Editar* que navegue a `/ops/:id/edi
 
 ### Requirement: Alcance deliberado del detalle
 
-La vista NO DEBE (SHALL NOT) mostrar exportación ni controles de edición de etapas o materiales: esas capacidades pertenecen a C-15 y al formulario de C-07. La vista SÍ DEBE (SHALL) incluir la gestión de horas reales (carga, edición, eliminación) definida por C-09 y la pestaña *Análisis de Rentabilidad* definida por `analitica-rentabilidad-ui`, que muestra los derivados de C-11 sin calcularlos ni duplicar reglas (HU-16, Flujo 5, RN-GLOBAL-02, R2).
+La vista DEBE (SHALL) incluir la gestión de horas reales (carga, edición, eliminación) definida por C-09 y la pestaña *Análisis de Rentabilidad* definida por `analitica-rentabilidad-ui`, que muestra los derivados de C-11 sin calcularlos ni duplicar reglas (HU-16, Flujo 5, RN-GLOBAL-02, R2). La vista DEBE (SHALL) ofrecer además los accesos de descarga *Costeo* y *OP* y la acción *Imprimir / guardar PDF* definidos por `descargas-y-impresion-ui`; NO DEBE (SHALL NOT) incluir controles de edición de etapas o materiales, cálculo de importes en la vista de impresión ni dependencias de auth/PIN/RBAC (HU-20A/B, R5).
 
 #### Scenario: Horas reales disponibles
 
@@ -57,5 +57,15 @@ La vista NO DEBE (SHALL NOT) mostrar exportación ni controles de edición de et
 
 #### Scenario: Sin edición de etapas ni materiales
 
-- **WHEN** se inspeccionan la pestaña *Detalle* y la pestaña *Análisis de Rentabilidad*
+- **WHEN** se inspeccionan la pestaña *Detalle*, la pestaña *Análisis de Rentabilidad* y la vista de impresión
 - **THEN** no hay controles para editar o eliminar etapas ni materiales, y el enlace *Editar* continúa apuntando a `/ops/:id/editar` para el formulario de C-07
+
+#### Scenario: Accesos de exportación e impresión disponibles
+
+- **WHEN** se renderiza el detalle de una OP cargada tras `descargas-y-impresion-ui`
+- **THEN** están presentes *Descargar Costeo*, *Descargar OP* e *Imprimir / guardar PDF*, sin que cambien las pestañas existentes ni los derivados mostrados
+
+#### Scenario: Impresión sin importes desde el detalle
+
+- **WHEN** el usuario pulsa *Imprimir / guardar PDF* en un detalle cuyo DTO incluye importes y márgenes
+- **THEN** `window.print()` se invoca sobre la proyección operativa sin esos campos, y el panel analítico permanece fuera del área imprimible

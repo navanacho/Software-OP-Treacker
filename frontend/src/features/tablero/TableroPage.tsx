@@ -7,7 +7,7 @@ import type { FiltrosTablero } from '../../shared/domain-client/consultarTablero
 import { KpisTablero } from './components/KpisTablero.tsx';
 import { TiraFlujo } from './components/TiraFlujo.tsx';
 import { FiltrosTablero as ControlesFiltros } from './components/FiltrosTablero.tsx';
-import { TarjetaOrden } from './components/TarjetaOrden.tsx';
+import { TarjetaOrdenContenedor } from './components/TarjetaOrdenContenedor.tsx';
 import { EstadoVacioTablero } from './components/EstadoVacioTablero.tsx';
 import estilos from './TableroPage.module.css';
 
@@ -77,7 +77,7 @@ export function TableroPage() {
       {data && data.ops.length > 0 ? (
         <section className={estilos.grilla} data-testid="grilla-tarjetas">
           {data.ops.map((op) => (
-            <TarjetaOrden
+            <TarjetaOrdenContenedor
               key={op.id}
               tarjeta={op}
               onAlternarEtapa={(ordenId, etapaId, completada) => mutacion.mutate({ ordenId, etapaId, completada })}
