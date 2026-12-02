@@ -84,9 +84,9 @@ El plan de implementación completo está en [CHANGES.md](CHANGES.md). Resumen:
 
 - **Total**: 18 changes en 6 fases (FASE 0 — Fundación; FASE 1 — Tablero; FASE 2 — OP y horas; FASE 3 — Analítica; FASE 4 — Exportación; FASE 5 — Dashboard y design system).
 - **Camino crítico** (11 changes, dos terminales obligatorias): `C-01 → C-02 → C-03 → C-04 → C-05 → C-06 → C-08 → C-11 → C-14 → C-15 → C-16`, más la rama paralela `C-11 → C-17 → C-18` desde `C-11`.
-- **Registrados sin propuesta**: `C-17` (`dashboard-datos`) y `C-18` (`dashboard-ui-y-design-system`); no ejecutar `/opsx:propose` hasta que `C-17` tenga propuesta y dependencias resueltas según roadmap (C-08 y C-11 ya están completados y archivados).
-- **Estado**: `C-01` a `C-16` completados y archivados. Hitos recientes: `C-08` (2026-11-23), `C-09` (2026-11-24), `C-10` (2026-11-24), `C-11` (2026-11-25), `C-12` (2026-11-26), `C-13` (2026-11-26), `C-14` (2026-11-27), `C-15` (2026-11-30), `C-16` (2026-12-01). `openspec validate --specs --strict`: **48 passed, 0 failed**. No hay changes activos (`openspec list --json` → `{"changes":[]}`).
-- **Siguientes changes disponibles**: `C-17` (`dashboard-datos`, GATE 10, depende de `C-08` y `C-11`, archivados). `C-15` y `C-16` están completados y archivados. `C-17`/`C-18` permanecen registrados sin propuesta; `C-18` espera a que `C-17` se archive.
+- **Registrados sin propuesta**: solo `C-18` (`dashboard-ui-y-design-system`); no ejecutar `/opsx:propose` hasta que se decida su momento según roadmap (depende de `C-17` y `C-05`, ambos completados y archivados).
+- **Estado**: `C-01` a `C-17` completados y archivados. Hitos recientes: `C-08` (2026-11-23), `C-09` (2026-11-24), `C-10` (2026-11-24), `C-11` (2026-11-25), `C-12` (2026-11-26), `C-13` (2026-11-26), `C-14` (2026-11-27), `C-15` (2026-11-30), `C-16` (2026-12-01), `C-17` (2026-12-02). `openspec validate --specs --strict`: **52 passed, 0 failed**. No hay changes activos (`openspec list --json` → `{"changes":[]}`).
+- **Siguientes changes disponibles**: `C-18` (`dashboard-ui-y-design-system`, GATE 12, depende de `C-17` y `C-05`, ambos archivados). `C-17` está completado y archivado. `C-18` permanece registrado sin propuesta.
 
 **Antes de cualquier `/opsx:propose`**: leé [CHANGES.md](CHANGES.md), identificá las dependencias del change y los archivos de "Leer antes". El slug del comando es el nombre entre backticks del change, no el ID `C-NN`.
 
