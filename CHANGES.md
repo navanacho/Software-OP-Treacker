@@ -14,7 +14,7 @@
 4. Al terminar el change, archivarlo con `/opsx:archive <slug-del-change>`.
 5. Marcar el checkbox `[x]` en este archivo.
 
-> `C-17` y `C-18` están registrados en el roadmap pero **siguen sin propuesta** hasta su momento: sus dependencias (`C-08` y `C-11`) ya están completadas y archivadas (DD-12).
+> `C-18` está registrado en el roadmap pero **sigue sin propuesta** hasta su momento: su dependencia `C-17` (`dashboard-datos`) ya está completada y archivada (DD-12).
 >
 > `C-08` (`horas-reales-api`) fue archivado el 2026-11-23 en `openspec/changes/archive/2026-11-23-horas-reales-api/`; sus seis delta specs quedaron sincronizados en `openspec/specs/`.
 > `C-09` (`horas-reales-ui`) fue archivado el 2026-11-24 en `openspec/changes/archive/2026-11-24-horas-reales-ui/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 34 passed, 0 failed).
@@ -24,6 +24,7 @@
 > `C-13` (`excel-template-spike`) fue archivado el 2026-11-26 en `openspec/changes/archive/2026-11-26-excel-template-spike/`; `C-14` (`exportacion-costeo`) fue archivado el 2026-11-27 en `openspec/changes/archive/2026-11-27-exportacion-costeo/`. Ambos tienen sus delta specs sincronizados en `openspec/specs/`.
 > `C-15` (`exportacion-op-master`) fue archivado el 2026-11-30 en `openspec/changes/archive/2026-11-30-exportacion-op-master/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 47 passed, 0 failed).
 > `C-16` (`descargas-y-impresion-ui`) fue archivado el 2026-12-01 en `openspec/changes/archive/2026-12-01-descargas-y-impresion-ui/`; sus tres delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 48 passed, 0 failed).
+> `C-17` (`dashboard-datos`) fue archivado el 2026-12-02 en `openspec/changes/archive/2026-12-02-dashboard-datos/`; sus cuatro delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 52 passed, 0 failed).
 
 ---
 
@@ -455,12 +456,12 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 
 ---
 
-## FASE 5 — Dashboard y design system (registrada, sin propuesta)
+## FASE 5 — Dashboard y design system (C-17 archivado; C-18 registrada, sin propuesta)
 
-> HU-21 y tokens visuales. `C-17` y `C-18` se registran aquí para preservar la trazabilidad del MVP y **siguen sin propuesta** hasta su momento: `C-08` y `C-11` ya están completados y archivados (DD-12).
+> HU-21 y tokens visuales. `C-17` quedó completado y archivado (2026-12-02); `C-18` se registra aquí para preservar la trazabilidad del MVP y **sigue sin propuesta** hasta su momento, ahora que su dependencia `C-17` ya está archivada (DD-12).
 
 ### [C-17] `dashboard-datos`
-- **Estado**: `[ ]` pendiente — registrado, sin propuesta (C-08 y C-11 completados y archivados)
+- **Estado**: `[x]` completado y archivado (2026-12-02)
 - **Scope**: Agregaciones y contrato de datos del dashboard
   - Funciones puras nuevas en `packages/domain/src/dashboard`: `calcularKpisGlobales`, `conteoPorEstado`, `tiempoPromedioCiclo`, `promedioPorEtapa` y `filaDesvioOp`; reutilizan RN-HORAS, RN-MARGEN, RN-AVANCE y RN-SEMAFORO sin duplicarlos ni persistir agregados (R3, RN-GLOBAL-02)
   - Filtro de período sobre `fecha_entrega` (fecha comprometida): `fechaDesde`/`fechaHasta` significan entregas prometidas en el rango; etiqueta `Fecha comprometida` en el contrato y en la UI; no filtran fecha de imputación ni ejecución
@@ -480,7 +481,7 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 ---
 
 ### [C-18] `dashboard-ui-y-design-system`
-- **Estado**: `[ ]` pendiente — registrado, sin propuesta (depende de C-17)
+- **Estado**: `[ ]` pendiente — registrado, sin propuesta (depende de C-17, ya archivado)
 - **Scope**: Tokens, navegación y UI del dashboard
   - Trasladar los tokens de `Docs/design_system_velco.md` a `:root` de `frontend/src/global.css` (variante oscura incluida), consumirlos con `var(--token)` en `*.module.css` y crear primitivas en `frontend/src/shared/ui/`; `clsx` compone estados. No reutilizar `.wrap`/`.card`/`.kpis`/`.st` como clases globales
   - Navegación principal con pestañas `/` y `/dashboard` y estado activo; el selector de tema es Fase 2 (HU-08) y `/configuracion` pertenece a C-10, por lo que ninguno entra en este change
@@ -518,9 +519,9 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 | C-14 | `exportacion-costeo` (archivado 2026-11-27) | 4 — Exportación | MEDIO | C-11, C-13 | HU-20A |
 | C-15 | `exportacion-op-master` (archivado 2026-11-30) | 4 — Exportación | MEDIO | C-14, C-13 | HU-20B |
 | C-16 | `descargas-y-impresion-ui` (archivado 2026-12-01) | 4 — Exportación | BAJO | C-15 | HU-20A, HU-20B |
-| C-17 | `dashboard-datos` | 5 — Dashboard y DS | MEDIO | C-08, C-11 | HU-21 |
+| C-17 | `dashboard-datos` (archivado 2026-12-02) | 5 — Dashboard y DS | MEDIO | C-08, C-11 | HU-21 |
 | C-18 | `dashboard-ui-y-design-system` | 5 — Dashboard y DS | BAJO | C-17, C-05 | HU-21, design system |
 
 **Total**: 18 changes en 6 fases. **Gates**: 14. **Camino crítico**: 11 changes con dos terminales obligatorias (`C-16` y `C-18`).
 
-**Siguientes changes disponibles**: `C-17` (`dashboard-datos`, GATE 10, depende de `C-08` y `C-11`, ya archivados). `C-15` y `C-16` están completados y archivados. No hay changes activos (`openspec list --json` → `{"changes":[]}`). `C-17`/`C-18` permanecen registrados sin propuesta hasta su momento; `C-18` sigue esperando a que `C-17` se archive.
+**Siguientes changes disponibles**: `C-18` (`dashboard-ui-y-design-system`, depende de `C-17` y `C-05`, ambos archivados) es el próximo change disponible, pero permanece registrado sin propuesta hasta su momento. `C-01`…`C-17` están completados y archivados. No hay changes activos (`openspec list --json` → `{"changes":[]}`).

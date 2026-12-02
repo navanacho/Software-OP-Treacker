@@ -91,3 +91,13 @@ export function comparar(a: Decimal, b: Decimal): -1 | 0 | 1 {
   if (alineados.a > alineados.b) return 1;
   return 0;
 }
+
+export function dividir(a: Decimal, b: Decimal): Decimal | null {
+  const dividendo = analizar(a);
+  const divisor = analizar(b);
+  if (divisor.magnitud === 0n) return null;
+  const numerador = dividendo.magnitud * potencia10(divisor.escala) * potencia10(ESCALA_IMPORTES);
+  const denominador = divisor.magnitud * potencia10(dividendo.escala);
+  const cociente = numerador / denominador;
+  return formatear(cociente, ESCALA_IMPORTES, dividendo.signo * divisor.signo, ESCALA_IMPORTES, true);
+}

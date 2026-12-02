@@ -9,6 +9,7 @@ import type { UnidadTrabajoOps } from '../features/ordenes/application/ports/Uni
 import type { MaterialRepository } from '../features/materiales/application/ports/MaterialRepository.ts';
 import type { RegistroHoraRepository } from '../features/horas/application/ports/RegistroHoraRepository.ts';
 import type { UnidadTrabajoHoras } from '../features/horas/application/ports/UnidadTrabajoHoras.ts';
+import type { DashboardRepository } from '../features/dashboard/application/ports/DashboardRepository.ts';
 import { PrismaClienteRepository } from '../features/clientes/prisma/PrismaClienteRepository.ts';
 import { PrismaConfiguracionRepository } from '../features/configuracion/prisma/PrismaConfiguracionRepository.ts';
 import { PrismaEtapaRepository } from '../features/etapas/prisma/PrismaEtapaRepository.ts';
@@ -17,6 +18,7 @@ import { PrismaUnidadTrabajoOps } from '../features/ordenes/prisma/PrismaUnidadT
 import { PrismaMaterialRepository } from '../features/materiales/prisma/PrismaMaterialRepository.ts';
 import { PrismaRegistroHoraRepository } from '../features/horas/prisma/PrismaRegistroHoraRepository.ts';
 import { PrismaUnidadTrabajoHoras } from '../features/horas/prisma/PrismaUnidadTrabajoHoras.ts';
+import { PrismaDashboardRepository } from '../features/dashboard/prisma/PrismaDashboardRepository.ts';
 import { ZONA_HORARIA_POR_DEFECTO } from './configuracion.ts';
 import type { Reloj } from './reloj.ts';
 import { RelojSistema } from './reloj.ts';
@@ -32,6 +34,7 @@ export interface DependenciasApi {
   readonly configuracion: ConfiguracionRepository;
   readonly unidadTrabajoOps: UnidadTrabajoOps;
   readonly unidadTrabajoHoras: UnidadTrabajoHoras;
+  readonly dashboard: DashboardRepository;
   readonly reloj: Reloj;
   readonly zonaHoraria: string;
 }
@@ -49,6 +52,7 @@ export function crearDependencias(
     configuracion: new PrismaConfiguracionRepository(prisma),
     unidadTrabajoOps: new PrismaUnidadTrabajoOps(prisma),
     unidadTrabajoHoras: new PrismaUnidadTrabajoHoras(prisma),
+    dashboard: new PrismaDashboardRepository(prisma),
     reloj: new RelojSistema(),
     zonaHoraria,
   };

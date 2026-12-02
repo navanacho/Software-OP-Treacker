@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calcularConsumoHoras } from '../horas/reglas.ts';
-import { comparar, desdeCadena, multiplicar, restar, sumar } from './operaciones.ts';
+import { comparar, desdeCadena, dividir, multiplicar, restar, sumar } from './operaciones.ts';
 
 describe('C-11 decimal exacto RN-MARGEN-05', () => {
   it('suma y resta centésimas sin coma flotante', () => {
@@ -48,5 +48,35 @@ describe('C-11 RN-HORAS-03 reutiliza el consumo de C-08', () => {
     expect(calcularConsumoHoras('1.00', '3.00')).toBe('33.33');
     expect(calcularConsumoHoras('2.00', '3.00')).toBe('66.66');
     expect(calcularConsumoHoras('7.00', '9.00')).toBe('77.77');
+  });
+});
+
+describe('C-17 dividir decimal exacto escala 2 RN-DASH-03', () => {
+  it('divide de forma exacta y fija la escala en dos decimales', () => {
+    expect(dividir('30.00', '2')).toBe('15.00');
+    expect(dividir('10.00', '4')).toBe('2.50');
+  });
+
+  it('trunca sin redondeo comercial cuando la división no termina', () => {
+    expect(dividir('1.00', '3.00')).toBe('0.33');
+    expect(dividir('2.00', '3.00')).toBe('0.66');
+    expect(dividir('1', '8')).toBe('0.12');
+  });
+
+  it('devuelve null cuando el divisor es cero, sin excepción', () => {
+    expect(dividir('5.00', '0.00')).toBeNull();
+    expect(dividir('0.00', '0')).toBeNull();
+  });
+
+  it('conserva el signo con dividendos y divisores negativos', () => {
+    expect(dividir('-5.00', '2')).toBe('-2.50');
+    expect(dividir('5.00', '-2')).toBe('-2.50');
+    expect(dividir('-5.00', '-2')).toBe('2.50');
+  });
+
+  it('normaliza ceros a la derecha y el cero sin signo', () => {
+    expect(dividir('4.00', '2.00')).toBe('2.00');
+    expect(dividir('0', '5')).toBe('0.00');
+    expect(dividir('0.00', '2')).toBe('0.00');
   });
 });

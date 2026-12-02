@@ -1,5 +1,5 @@
 export type { Decimal } from './decimal/operaciones.ts';
-export { comparar, desdeCadena, multiplicar, restar, sumar } from './decimal/operaciones.ts';
+export { comparar, desdeCadena, dividir, multiplicar, restar, sumar } from './decimal/operaciones.ts';
 export type {
   MaterialModeloPlanilla,
   MaterialOperativoModeloPlanilla,
@@ -74,3 +74,25 @@ export {
   calcularConsumoHoras,
   evaluarAlertaDesvio,
 } from './horas/index.ts';
+export type {
+  ClaveOrdenDesvio,
+  ConteoPorEstado,
+  ContextoFilaDesvio,
+  DireccionOrden,
+  EntradaFilaDesvioOp,
+  EntradaKpisGlobales,
+  FilaDesvioOp,
+  FilaParaKpis,
+  FilaPromedioPorEtapa,
+  KpisGlobales,
+  OrdenParaCiclo,
+} from './dashboard/index.ts';
+export {
+  calcularKpisGlobales,
+  conteoPorEstado,
+  diasCalendarioEntre,
+  filaDesvioOp,
+  ordenarFilasDesvio,
+  promedioPorEtapa,
+  tiempoPromedioCiclo,
+} from './dashboard/index.ts';

@@ -1,4 +1,4 @@
-﻿import { calcularHorasRealesTotales, type Cliente, type Configuracion, type EtapaOrden, type NuevoRegistroHora, type OrdenTrabajo, type RegistroHora } from '@velco/domain';
+import { calcularHorasRealesTotales, type Cliente, type Configuracion, type EtapaOrden, type NuevoRegistroHora, type OrdenTrabajo, type RegistroHora } from '@velco/domain';
 import type { DependenciasApi } from '../../src/shared/dependencias.ts';
 import type { ConfiguracionServidor } from '../../src/shared/configuracion.ts';
 
@@ -271,6 +271,19 @@ export function crearDependenciasFalsas(opciones: OpcionesFalsas = {}): {
     unidadTrabajoHoras: {
       ejecutar: async <T>(operacion: (repos: { horas: DependenciasApi['horas']; ops: DependenciasApi['ops']; etapas: DependenciasApi['etapas'] }) => Promise<T>) =>
         operacion({ horas: dependencias.horas, ops: dependencias.ops, etapas: dependencias.etapas }),
+    },
+    dashboard: {
+      listarParaDashboard: async () =>
+        estado.ops.map((orden) => ({
+          orden,
+          clienteNombre: estado.clientes.find((c) => c.id === orden.clienteId)?.nombre ?? null,
+          etapas: estado.etapas
+            .filter((e) => e.ordenId === orden.id)
+            .slice()
+            .sort((a, b) => a.ordenSecuencia - b.ordenSecuencia),
+          partesHoras: estado.horas.filter((h) => h.ordenId === orden.id).map((h) => ({ etapaId: h.etapaId, horas: h.horas })),
+          materiales: [],
+        })),
     },
     reloj: {
       ahora: () => opciones.instante ?? INSTANTE_FIJO,

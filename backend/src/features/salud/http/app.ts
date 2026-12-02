@@ -13,6 +13,7 @@ import { registrarRutasMateriales } from '../../materiales/http/registrarRutas.t
 import { registrarRutasHoras } from '../../horas/http/registrarRutas.ts';
 import { registrarRutasConfiguracion } from '../../configuracion/http/registrarRutas.ts';
 import { registrarRutasExportacion } from '../../exportacion/http/registrarRutas.ts';
+import { registrarRutasDashboard } from '../../dashboard/http/registrarRutas.ts';
 import { obtenerSalud } from '../application/obtenerSalud.ts';
 import { ZodError, z } from 'zod';
 import {
@@ -73,6 +74,7 @@ export async function buildApp(configuracion: ConfiguracionServidor, dependencia
     registrarRutasHoras(app, dependencias);
     registrarRutasConfiguracion(app, dependencias);
     registrarRutasExportacion(app, dependencias);
+    registrarRutasDashboard(app, dependencias);
   }
 
   app.get('/documentation/json', async () => app.swagger());
