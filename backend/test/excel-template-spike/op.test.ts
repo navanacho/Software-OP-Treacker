@@ -69,12 +69,12 @@ describe('patcher OOXML de A - OP-MASTER', () => {
     }
   });
 
-  it('3.2 sustituye el par <f>…</f><v>…</v> por <v> en D10 y D11', () => {
+  it('3.2 sustituye el par <f>…</f><v>…</v> por inlineStr en D10 y D11', () => {
     const salida = parchearPlantilla(id, readFileSync(rutaOriginal), valoresOP('CLIENTE A', 'Producto A'), null);
     const piezas = leerZip(salida);
 
-    expect(celda(piezas, 'D10')).toBe('<c r="D10" s="71" t="str"><v>CLIENTE A</v></c>');
-    expect(celda(piezas, 'D11')).toBe('<c r="D11" s="71" t="str"><v>Producto A</v></c>');
+    expect(celda(piezas, 'D10')).toBe('<c r="D10" s="71" t="inlineStr"><is><t>CLIENTE A</t></is></c>');
+    expect(celda(piezas, 'D11')).toBe('<c r="D11" s="71" t="inlineStr"><is><t>Producto A</t></is></c>');
     expect(celda(piezas, 'D10')).not.toContain('<f>');
     expect(celda(piezas, 'D11')).not.toContain('<f>');
   });
@@ -88,8 +88,8 @@ describe('patcher OOXML de A - OP-MASTER', () => {
     const piezasOriginales = leerZip(original);
     const piezasSalida = leerZip(salida);
 
-    expect(celda(piezasSalida, 'D10')).toBe(`<c r="D10" s="71" t="str"><v>${d10}</v></c>`);
-    expect(celda(piezasSalida, 'D11')).toBe(`<c r="D11" s="71" t="str"><v>${d11}</v></c>`);
+    expect(celda(piezasSalida, 'D10')).toBe(`<c r="D10" s="71" t="inlineStr"><is><t>${d10}</t></is></c>`);
+    expect(celda(piezasSalida, 'D11')).toBe(`<c r="D11" s="71" t="inlineStr"><is><t>${d11}</t></is></c>`);
     expect(celda(piezasSalida, 'O7')).toBe(
       `<c r="O7" s="73" t="inlineStr"><is><t>${esperado}</t></is></c>`,
     );

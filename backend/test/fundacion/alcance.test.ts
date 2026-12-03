@@ -1,4 +1,5 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -19,7 +20,12 @@ const fuentes = [
   ...archivos(join(raiz, 'backend', 'src')),
   ...archivos(join(raiz, 'frontend', 'src')),
   ...archivos(join(raiz, 'packages', 'domain', 'src')),
-].filter((ruta) => ruta.endsWith('.ts') || ruta.endsWith('.tsx'));
+].filter(
+  (ruta) =>
+    (ruta.endsWith('.ts') || ruta.endsWith('.tsx')) &&
+    !ruta.endsWith('.test.ts') &&
+    !ruta.endsWith('.test.tsx'),
+);
 
 describe('alcance de la fundación archivada', () => {
   it('el change archivado no crea reglas de negocio, modelos de dominio ni migraciones', () => {
@@ -60,6 +66,34 @@ describe('alcance de la fundación archivada', () => {
     }
     const creados = archivos(raiz, ['node_modules', '\\.git', 'Docs']).filter((ruta) => ruta.endsWith('.xlsx'));
     expect(creados).toEqual([]);
+  });
+
+  it('excluye archivos de test del escaneo anti-auth pero detecta literales en producción', () => {
+    const directorioTemporal = mkdtempSync(join(tmpdir(), 'velco-alcance-'));
+    try {
+      const src = join(directorioTemporal, 'src');
+      mkdirSync(src, { recursive: true });
+      const archivoTest = join(src, 'guarda.test.ts');
+      const archivoProd = join(src, 'modulo.ts');
+      writeFileSync(archivoTest, "expect(codigo).not.toMatch(/login|pin|rbac/i);\n", 'utf8');
+      writeFileSync(archivoProd, 'export const login = true;\n', 'utf8');
+
+      const escaneados = archivos(src).filter(
+        (ruta) =>
+          (ruta.endsWith('.ts') || ruta.endsWith('.tsx')) &&
+          !ruta.endsWith('.test.ts') &&
+          !ruta.endsWith('.test.tsx'),
+      );
+
+      expect(escaneados).toEqual([archivoProd]);
+      expect(escaneados).not.toContain(archivoTest);
+      for (const archivo of escaneados) {
+        const contenido = readFileSync(archivo, 'utf8');
+        expect(contenido).toMatch(/\b(login|password|rbac|pin)\b/i);
+      }
+    } finally {
+      rmSync(directorioTemporal, { recursive: true, force: true });
+    }
   });
 
   it('deja la visibilidad de montos documentada para HU-19 en Fase 2', () => {

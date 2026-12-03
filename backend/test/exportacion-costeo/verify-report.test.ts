@@ -3,7 +3,14 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const raiz = resolve(process.cwd(), '..');
-const rutaReporte = join(raiz, 'openspec', 'changes', 'exportacion-costeo', 'verify-report.md');
+const rutaReporte = join(
+  raiz,
+  'openspec',
+  'changes',
+  'archive',
+  '2026-11-27-exportacion-costeo',
+  'verify-report.md',
+);
 const RUTA_C13 =
   'openspec/changes/archive/2026-11-26-excel-template-spike/verify-report.md';
 const HASH_PLANTILLA_COSTEO =
