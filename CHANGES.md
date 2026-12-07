@@ -25,6 +25,7 @@
 > `C-15` (`exportacion-op-master`) fue archivado el 2026-11-30 en `openspec/changes/archive/2026-11-30-exportacion-op-master/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 47 passed, 0 failed).
 > `C-16` (`descargas-y-impresion-ui`) fue archivado el 2026-12-01 en `openspec/changes/archive/2026-12-01-descargas-y-impresion-ui/`; sus tres delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 48 passed, 0 failed).
 > `C-17` (`dashboard-datos`) fue archivado el 2026-12-02 en `openspec/changes/archive/2026-12-02-dashboard-datos/`; sus cuatro delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 52 passed, 0 failed).
+> `limpieza-fallas-preexistentes` (fuera de roadmap, sin ID `C-NN`) fue archivado el 2026-12-03 en `openspec/changes/archive/2026-12-03-limpieza-fallas-preexistentes/`; su delta spec quedó sincronizado como `higiene-tests-regresion` (`openspec validate --specs --strict`: 53 passed, 0 failed). El total del roadmap sigue en 18 changes.
 
 ---
 

@@ -1,7 +1,7 @@
 # higiene-tests-regresion Specification
 
 ## Purpose
-TBD - created by archiving change limpieza-fallas-preexistentes. Update Purpose after archive.
+Contrato de higiene para los tests de verificación y regresión: resuelven artefactos de changes archivados desde su ruta canónica, validan el formato OOXML efectivamente emitido por el patcher y escanean auth solo en código de producción, de modo que la suite conserve una señal verde confiable sin falsos positivos ni acoplamiento al ciclo de vida del change.
 ## Requirements
 ### Requirement: Tests de verificación de artefactos archivados deben resolver rutas post-archive
 
