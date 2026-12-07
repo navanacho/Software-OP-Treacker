@@ -84,10 +84,10 @@ El plan de implementación completo está en [CHANGES.md](CHANGES.md). Resumen:
 
 - **Total**: 18 changes en 6 fases (FASE 0 — Fundación; FASE 1 — Tablero; FASE 2 — OP y horas; FASE 3 — Analítica; FASE 4 — Exportación; FASE 5 — Dashboard y design system).
 - **Camino crítico** (11 changes, dos terminales obligatorias): `C-01 → C-02 → C-03 → C-04 → C-05 → C-06 → C-08 → C-11 → C-14 → C-15 → C-16`, más la rama paralela `C-11 → C-17 → C-18` desde `C-11`.
-- **Registrados sin propuesta**: solo `C-18` (`dashboard-ui-y-design-system`); no ejecutar `/opsx:propose` hasta que se decida su momento según roadmap (depende de `C-17` y `C-05`, ambos completados y archivados).
-- **Estado**: `C-01` a `C-17` completados y archivados. Hitos recientes: `C-08` (2026-11-23), `C-09` (2026-11-24), `C-10` (2026-11-24), `C-11` (2026-11-25), `C-12` (2026-11-26), `C-13` (2026-11-26), `C-14` (2026-11-27), `C-15` (2026-11-30), `C-16` (2026-12-01), `C-17` (2026-12-02). `openspec validate --specs --strict`: **53 passed, 0 failed**. No hay changes activos (`openspec list --json` → `{"changes":[]}`).
+- **En curso**: `C-18` (`dashboard-ui-y-design-system`) propuesto el 2026-12-07 (4 artefactos `done`, `validate --strict` válido, 54 tasks en 4 tranches); listo para apply; dependencias `C-17` y `C-05` archivadas. Decisiones OQ-1, OQ-2 y OQ-4 confirmadas; OQ-5 aceptada como deuda.
+- **Estado**: `C-01` a `C-17` completados y archivados. Hitos recientes: `C-08` (2026-11-23), `C-09` (2026-11-24), `C-10` (2026-11-24), `C-11` (2026-11-25), `C-12` (2026-11-26), `C-13` (2026-11-26), `C-14` (2026-11-27), `C-15` (2026-11-30), `C-16` (2026-12-01), `C-17` (2026-12-02). `openspec validate --specs --strict`: **53 passed, 0 failed**. No hay changes archivables; 1 change activo: `C-18` (`openspec list --json` → `dashboard-ui-y-design-system`, 0/54 tasks).
 - **Fuera de roadmap**: `limpieza-fallas-preexistentes` archivado el 2026-12-03 (sin ID `C-NN`); su spec `higiene-tests-regresion` no altera el total de 18 changes.
-- **Siguientes changes disponibles**: `C-18` (`dashboard-ui-y-design-system`, GATE 12, depende de `C-17` y `C-05`, ambos archivados). `C-17` está completado y archivado. `C-18` permanece registrado sin propuesta.
+- **Siguientes changes disponibles**: ninguno fuera de `C-18` (`dashboard-ui-y-design-system`, GATE 12), que es el último change del MVP y ya está propuesto (2026-12-07) y listo para apply por tranches.
 
 **Antes de cualquier `/opsx:propose`**: leé [CHANGES.md](CHANGES.md), identificá las dependencias del change y los archivos de "Leer antes". El slug del comando es el nombre entre backticks del change, no el ID `C-NN`.
 
