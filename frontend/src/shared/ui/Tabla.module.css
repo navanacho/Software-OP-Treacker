@@ -1,0 +1,31 @@
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.cabecera {
+  background: var(--head);
+  color: var(--yel);
+  text-align: left;
+  padding: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.tabla tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.tabla td {
+  padding: var(--space-2);
+}

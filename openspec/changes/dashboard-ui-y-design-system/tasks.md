@@ -13,19 +13,19 @@
 
 ## 2. Primitivas compartidas y navegaciÃ³n principal
 
-- [ ] 2.1 RED: test de `Boton` con variantes primario/ghost componiendo clases con `clsx`.
-- [ ] 2.2 GREEN: implementar `Boton` en `frontend/src/shared/ui/` con su `*.module.css` basado en tokens.
-- [ ] 2.3 RED: test de `BadgeEstado` (ok/warn/bad/done) y `BadgePlano` (`Plano: <codigo>` / `Sin plano`).
-- [ ] 2.4 GREEN: implementar `BadgeEstado` y `BadgePlano` en `shared/ui/` con tokens y `clsx`.
-- [ ] 2.5 RED: test de `TarjetaKpi` (cifra, tÃ­tulo, subtÃ­tulo) y `BarraComparativa` (proporciÃ³n vendidas/reales).
-- [ ] 2.6 GREEN: implementar `TarjetaKpi` y `BarraComparativa` en `shared/ui/`.
-- [ ] 2.7 RED: test de `Tabla` (semÃ¡ntica `table`/`thead`/`tbody`, cifras `tabular-nums`) y `EstadoMensaje` (vacÃ­o y error con `role="alert"`).
-- [ ] 2.8 GREEN: implementar `Tabla` y `EstadoMensaje` en `shared/ui/`.
-- [ ] 2.9 TRIANGULATE (â‰¥2 casos): primitivas con (a) estado `ok` y `bad`, (b) plano y sin plano, (c) cifra nula mostrada como `â€”`.
-- [ ] 2.10 RED: test de `NavegacionPrincipal` con enlaces `/` y `/dashboard`, estado activo (`aria-current="page"`) y ausencia de selector de tema y de pestaÃ±a `/configuracion`.
-- [ ] 2.11 GREEN: implementar `NavegacionPrincipal` con `NavLink` + `clsx` en `frontend/src/app/` y montarla sobre `<Routes>` en `App`.
-- [ ] 2.12 TRIANGULATE (â‰¥2 casos): (a) Tablero activo en `/` y Dashboard inactivo, (b) Dashboard activo en `/dashboard` y Tablero inactivo.
-- [ ] 2.13 REFACTOR: unificar clases activas y estilos de tab; suite en verde.
+- [x] 2.1 RED: test de `Boton` con variantes primario/ghost componiendo clases con `clsx`.
+- [x] 2.2 GREEN: implementar `Boton` en `frontend/src/shared/ui/` con su `*.module.css` basado en tokens.
+- [x] 2.3 RED: test de `BadgeEstado` (ok/warn/bad/done) y `BadgePlano` (`Plano: <codigo>` / `Sin plano`).
+- [x] 2.4 GREEN: implementar `BadgeEstado` y `BadgePlano` en `shared/ui/` con tokens y `clsx`.
+- [x] 2.5 RED: test de `TarjetaKpi` (cifra, tÃ­tulo, subtÃ­tulo) y `BarraComparativa` (proporciÃ³n vendidas/reales).
+- [x] 2.6 GREEN: implementar `TarjetaKpi` y `BarraComparativa` en `shared/ui/`.
+- [x] 2.7 RED: test de `Tabla` (semÃ¡ntica `table`/`thead`/`tbody`, cifras `tabular-nums`) y `EstadoMensaje` (vacÃ­o y error con `role="alert"`).
+- [x] 2.8 GREEN: implementar `Tabla` y `EstadoMensaje` en `shared/ui/`.
+- [x] 2.9 TRIANGULATE (â‰¥2 casos): primitivas con (a) estado `ok` y `bad`, (b) plano y sin plano, (c) cifra nula mostrada como `â€”`.
+- [x] 2.10 RED: test de `NavegacionPrincipal` con enlaces `/` y `/dashboard`, estado activo (`aria-current="page"`) y ausencia de selector de tema y de pestaÃ±a `/configuracion`.
+- [x] 2.11 GREEN: implementar `NavegacionPrincipal` con `NavLink` + `clsx` en `frontend/src/app/` y montarla sobre `<Routes>` en `App`.
+- [x] 2.12 TRIANGULATE (â‰¥2 casos): (a) Tablero activo en `/` y Dashboard inactivo, (b) Dashboard activo en `/dashboard` y Tablero inactivo.
+- [x] 2.13 REFACTOR: unificar clases activas y estilos de tab; suite en verde.
 
 ## 3. Vista `/dashboard`: cliente, hook, componente y filtros
 

@@ -1,0 +1,24 @@
+.boton {
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.primario {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--surface);
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}

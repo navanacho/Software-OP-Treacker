@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom';
+import { NavegacionPrincipal } from './NavegacionPrincipal.tsx';
 import { Salud } from '../features/salud/components/Salud.tsx';
 import { TableroPage } from '../features/tablero/TableroPage.tsx';
 import { DetalleOpPage } from '../features/ordenes/DetalleOpPage.tsx';
@@ -27,6 +28,7 @@ export function App({ rutaInicial = '/' }: PropiedadesApp) {
   return (
     <QueryClientProvider client={cliente}>
       <MemoryRouter initialEntries={[rutaInicial]}>
+        <NavegacionPrincipal />
         <Routes>
           <Route path="/" element={<TableroPage />} />
           <Route path="/salud" element={<Salud respuesta={{ estado: 'ok' }} />} />
