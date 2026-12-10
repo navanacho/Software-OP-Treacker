@@ -14,7 +14,7 @@
 4. Al terminar el change, archivarlo con `/opsx:archive <slug-del-change>`.
 5. Marcar el checkbox `[x]` en este archivo.
 
-> `C-18` (`dashboard-ui-y-design-system`) fue **propuesto el 2026-12-07** en `openspec/changes/dashboard-ui-y-design-system/` (4 artefactos `done`, `validate --strict` válido, 54 tasks en 4 tranches) y está listo para apply; sus dependencias `C-17` (`dashboard-datos`) y `C-05` (`tablero-visual`) están completadas y archivadas (DD-12). Decisiones OQ-1, OQ-2 y OQ-4 confirmadas por el humano el 2026-12-07; OQ-5 (hex heredados) aceptada como deuda posterior.
+> `C-18` (`dashboard-ui-y-design-system`) fue **completado y archivado el 2026-12-10** en `openspec/changes/archive/2026-12-10-dashboard-ui-y-design-system/` (54/54 tasks aplicadas). Sus delta specs (`dashboard-ui`, `navegacion-principal`, `tokens-y-primitivas-ui`) quedaron sincronizados en `openspec/specs/`. Decisiones OQ-1, OQ-2 y OQ-4 confirmadas; OQ-5 (hex heredados) aceptada como deuda posterior.
 >
 > `C-08` (`horas-reales-api`) fue archivado el 2026-11-23 en `openspec/changes/archive/2026-11-23-horas-reales-api/`; sus seis delta specs quedaron sincronizados en `openspec/specs/`.
 > `C-09` (`horas-reales-ui`) fue archivado el 2026-11-24 en `openspec/changes/archive/2026-11-24-horas-reales-ui/`; sus cinco delta specs quedaron sincronizados en `openspec/specs/` (`openspec validate --specs --strict`: 34 passed, 0 failed).
@@ -457,9 +457,9 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 
 ---
 
-## FASE 5 — Dashboard y design system (C-17 archivado; C-18 propuesto 2026-12-07, listo para apply)
+## FASE 5 — Dashboard y design system (completada y archivada)
 
-> HU-21 y tokens visuales. `C-17` quedó completado y archivado (2026-12-02). `C-18` fue propuesto el 2026-12-07 (4 artefactos `done`, `validate --strict` válido, 54 tasks en 4 tranches) y queda listo para apply; el tramo de tokens se trata como governance MEDIA. Su dependencia `C-17` ya está archivada (DD-12).
+> HU-21 y tokens visuales. `C-17` quedó completado y archivado (2026-12-02). `C-18` quedó completado y archivado (2026-12-10), con sus delta specs sincronizados en `openspec/specs/`.
 
 ### [C-17] `dashboard-datos`
 - **Estado**: `[x]` completado y archivado (2026-12-02)
@@ -482,17 +482,18 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 ---
 
 ### [C-18] `dashboard-ui-y-design-system`
-- **Estado**: `[ ]` pendiente — propuesto (2026-12-07), listo para apply por tranches
+- **Estado**: `[x]` completado y archivado (2026-12-10)
 - **Scope**: Tokens, navegación y UI del dashboard
   - Trasladar los tokens de `Docs/design_system_velco.md` a `:root` de `frontend/src/global.css` (variante oscura incluida), consumirlos con `var(--token)` en `*.module.css` y crear primitivas en `frontend/src/shared/ui/`; `clsx` compone estados. No reutilizar `.wrap`/`.card`/`.kpis`/`.st` como clases globales
   - Navegación principal con pestañas `/` y `/dashboard` y estado activo; el selector de tema es Fase 2 (HU-08) y `/configuracion` pertenece a C-10, por lo que ninguno entra en este change
   - Vista `/dashboard` container/presentational con TanStack Query sobre `GET /api/dashboard`: tarjetas KPI, barras comparativas y promedios por etapa, tabla ordenable de desvíos con badge `Plano:` / `Sin plano`, y filtros de período rotulados `Fecha comprometida` y estado
   - Estados vacíos y de error operativo con la estética industrial (franja amarilla/negra, tipografía condensada, `tabular-nums` para cifras); sin cálculo de dominio en React
   - Tests de componente: orden de la tabla, etiqueta del filtro, sin lógica de negocio local, uso de tokens (sin hexadecimales en componentes) y navegación activa
+  - Archivado en `openspec/changes/archive/2026-12-10-dashboard-ui-y-design-system/`; delta specs sincronizados en `openspec/specs/` (`dashboard-ui`, `navegacion-principal`, `tokens-y-primitivas-ui`)
 - **Dependencias**: C-17, C-05
 - **Governance**: BAJO
 - **Leer antes**:
-  - `Docs/design_system_velco.md` §1..§7 (especialmente §5.6 y §7 Mapeo a implementación)
+  - `Docs/design_system_velco.md` §§1..§7 (especialmente §5.6 y §7 Mapeo a implementación)
   - `Docs/definici_n_del_mvp_velco.md` §2.B/C
   - `knowledge-base/06_funcionalidades.md` HU-21
   - `knowledge-base/08_arquitectura_propuesta.md` §Container / Presentational, §Estructura de directorios
@@ -521,8 +522,6 @@ Paso │ Agente A (Backend Core)         │ Agente B (Backend Aux / Spike) │ 
 | C-15 | `exportacion-op-master` (archivado 2026-11-30) | 4 — Exportación | MEDIO | C-14, C-13 | HU-20B |
 | C-16 | `descargas-y-impresion-ui` (archivado 2026-12-01) | 4 — Exportación | BAJO | C-15 | HU-20A, HU-20B |
 | C-17 | `dashboard-datos` (archivado 2026-12-02) | 5 — Dashboard y DS | MEDIO | C-08, C-11 | HU-21 |
-| C-18 | `dashboard-ui-y-design-system` | 5 — Dashboard y DS | BAJO | C-17, C-05 | HU-21, design system |
+| C-18 | `dashboard-ui-y-design-system` (archivado 2026-12-10) | 5 - Dashboard y DS | BAJO | C-17, C-05 | HU-21, design system |
 
-**Total**: 18 changes en 6 fases. **Gates**: 14. **Camino crítico**: 11 changes con dos terminales obligatorias (`C-16` y `C-18`).
-
-**Siguientes changes disponibles**: `C-18` (`dashboard-ui-y-design-system`, depende de `C-17` y `C-05`, ambos archivados) es el último change del MVP y ya está propuesto (2026-12-07), listo para apply por tranches. `C-01`…`C-17` están completados y archivados. Hay un change activo (`openspec list --json` → `dashboard-ui-y-design-system`, 0/54 tasks).
+**Total**: 18 changes en 6 fases. **Gates**: 14. **Camino crítico**: 11 changes con dos terminales obligatorias (`C-16` y `C-18`). **Roadmap MVP completo**: `C-01`-`C-18` completados y archivados; no hay changes activos (`openspec list --json` -> sin cambios activos).
