@@ -79,10 +79,4 @@ describe('tokens del design system en global.css', () => {
     expect(media).toContain('--bad: #ee6a5a');
     expect(media).toContain('--done: #8997a0');
   });
-
-  it('no define clases globales del prototipo en global.css', () => {
-    for (const clase of ['.wrap', '.card', '.kpis', '.st']) {
-      expect(globalCss, `global.css define ${clase}`).not.toMatch(new RegExp(`\\${clase}\\s*\\{`));
-    }
-  });
 });

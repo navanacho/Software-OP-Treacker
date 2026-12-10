@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom';
 import { NavegacionPrincipal } from './NavegacionPrincipal.tsx';
 import { Salud } from '../features/salud/components/Salud.tsx';
 import { TableroPage } from '../features/tablero/TableroPage.tsx';
+import { DashboardPage } from '../features/dashboard/DashboardPage.tsx';
 import { DetalleOpPage } from '../features/ordenes/DetalleOpPage.tsx';
 import { OrdenFormPage } from '../features/ordenes/OrdenFormPage.tsx';
 import { ConfiguracionPage } from '../features/configuracion/ConfiguracionPage.tsx';
@@ -31,6 +32,7 @@ export function App({ rutaInicial = '/' }: PropiedadesApp) {
         <NavegacionPrincipal />
         <Routes>
           <Route path="/" element={<TableroPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/salud" element={<Salud respuesta={{ estado: 'ok' }} />} />
           <Route path="/configuracion" element={<ConfiguracionPage />} />
           <Route path="/ops/nueva" element={<OrdenFormPage />} />

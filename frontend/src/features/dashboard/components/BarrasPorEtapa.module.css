@@ -1,0 +1,8 @@
+﻿.seccion { display: flex; flex-direction: column; gap: 12px; }
+.titulo { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.1; color: var(--ink); }
+.lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.fila { background: var(--surface); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.encabezado { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.nombre { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+.cantidad { color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
+.promedios { margin: 0; display: flex; gap: 16px; flex-wrap: wrap; color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,3 @@
+﻿.seccion { display: flex; flex-direction: column; gap: 12px; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.estados { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }

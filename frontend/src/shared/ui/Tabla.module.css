@@ -15,6 +15,18 @@
   font-weight: 600;
 }
 
+.botonOrden {
+  all: unset;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.botonOrden:focus-visible {
+  outline: 2px solid var(--yel);
+  outline-offset: 2px;
+}
+
 .caption {
   caption-side: top;
   text-align: left;

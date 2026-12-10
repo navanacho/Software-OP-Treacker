@@ -1,0 +1,6 @@
+﻿.pagina { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.encabezado { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.titulo { margin: 0; font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--ink); }
+.cargando { color: var(--mute); }
+.contenido { display: flex; flex-direction: column; gap: 16px; }

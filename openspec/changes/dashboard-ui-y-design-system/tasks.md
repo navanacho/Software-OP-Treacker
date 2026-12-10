@@ -29,37 +29,37 @@
 
 ## 3. Vista `/dashboard`: cliente, hook, componente y filtros
 
-- [ ] 3.1 RED: test de `consultarDashboard` que arma el query string omitiendo vacÃ­os, valida la respuesta con Zod y trata una respuesta invÃ¡lida como error.
-- [ ] 3.2 GREEN: implementar `consultarDashboard`, `EsquemaRespuestaDashboard`, `FiltrosDashboard` y tipos en `frontend/src/shared/domain-client/consultarDashboard.ts`.
-- [ ] 3.3 RED: test de `useDashboard` que reenvÃ­a `fechaDesde`, `fechaHasta`, `estado`, `ordenarPor` y `orden` como query.
-- [ ] 3.4 GREEN: implementar `useDashboard` (TanStack Query) y `clavesDashboard` en `frontend/src/features/dashboard/`.
-- [ ] 3.5 TRIANGULATE (â‰¥2 casos): cliente/hook con (a) `estado=Atrasado`, (b) `ordenarPor=horasReales&orden=desc`.
-- [ ] 3.6 RED: test de `DashboardPage` contenedor que cubre loading, error (`role="alert"` + reintento) y vacÃ­o (sin filtros vs con filtros).
-- [ ] 3.7 GREEN: implementar `DashboardPage` container/presentational y registrar la ruta `/dashboard` en `App`.
-- [ ] 3.8 RED: test de `KpisDashboard` que muestra horas vendidas/reales, eficiencia, ciclo y conteo por estado, con `â€”` en valores `null`.
-- [ ] 3.9 GREEN: implementar `KpisDashboard` con `TarjetaKpi`.
-- [ ] 3.10 RED: test de `BarrasPorEtapa` que dibuja barras comparativas y promedios por etapa, con `â€”` en promedios `null`.
-- [ ] 3.11 GREEN: implementar `BarrasPorEtapa` con `BarraComparativa`.
-- [ ] 3.12 RED: test de `TablaDesvios` con las nueve columnas, badge `Plano:`/`Sin plano`, cifras alineadas y desvÃ­o negativo resaltado.
-- [ ] 3.13 GREEN: implementar `TablaDesvios` con `Tabla`, `BadgePlano` y `BadgeEstado`.
-- [ ] 3.14 RED: test de ordenamiento por cabecera que envÃ­a `ordenarPor`/`orden` (alternando asc/desc) y refleja `aria-sort`.
-- [ ] 3.15 GREEN: implementar cabeceras ordenables (botÃ³n en `th`) delegando en la API.
-- [ ] 3.16 RED: test de `FiltrosDashboard` con perÃ­odo rotulado `Fecha comprometida` (envÃ­a `fechaDesde`/`fechaHasta`) y estado con `Todas` + cuatro `EstadoSemaforo` agrupados en `optgroup` Activas/Terminadas.
-- [ ] 3.17 GREEN: implementar `FiltrosDashboard` con guardia `fechaDesde <= fechaHasta` y aviso inline.
-- [ ] 3.18 RED: test de rÃ³tulo/formato del desvÃ­o porcentual (positivo = ahorro, negativo = pÃ©rdida, `null` = `â€”`, sin invertir signo).
-- [ ] 3.19 GREEN: implementar el rÃ³tulo `DesvÃ­o %` con leyenda `positivo = ahorro` y colores por token.
-- [ ] 3.20 RED: test guardiÃ¡n que verifica que `features/dashboard` no importa `calcular*`, `filaDesvioOp`, `promedioPorEtapa` ni `ordenarFilasDesvio`, y que no usa `any`.
-- [ ] 3.21 GREEN: ajustar imports y estilos para satisfacer el guardiÃ¡n (solo type-only de `@velco/domain`).
-- [ ] 3.22 TRIANGULATE (â‰¥2 casos): (a) ordenar por `horasReales` asc y desc, (b) KPIs con eficiencia `null`, (c) filtro `Todas` no envÃ­a `estado`.
-- [ ] 3.23 REFACTOR: extraer formateadores puramente presentacionales (sin recÃ¡lculo) y limpiar duplicaciÃ³n; suite en verde.
+- [x] 3.1 RED: test de `consultarDashboard` que arma el query string omitiendo vacÃ­os, valida la respuesta con Zod y trata una respuesta invÃ¡lida como error.
+- [x] 3.2 GREEN: implementar `consultarDashboard`, `EsquemaRespuestaDashboard`, `FiltrosDashboard` y tipos en `frontend/src/shared/domain-client/consultarDashboard.ts`.
+- [x] 3.3 RED: test de `useDashboard` que reenvÃ­a `fechaDesde`, `fechaHasta`, `estado`, `ordenarPor` y `orden` como query.
+- [x] 3.4 GREEN: implementar `useDashboard` (TanStack Query) y `clavesDashboard` en `frontend/src/features/dashboard/`.
+- [x] 3.5 TRIANGULATE (â‰¥2 casos): cliente/hook con (a) `estado=Atrasado`, (b) `ordenarPor=horasReales&orden=desc`.
+- [x] 3.6 RED: test de `DashboardPage` contenedor que cubre loading, error (`role="alert"` + reintento) y vacÃ­o (sin filtros vs con filtros).
+- [x] 3.7 GREEN: implementar `DashboardPage` container/presentational y registrar la ruta `/dashboard` en `App`.
+- [x] 3.8 RED: test de `KpisDashboard` que muestra horas vendidas/reales, eficiencia, ciclo y conteo por estado, con `â€”` en valores `null`.
+- [x] 3.9 GREEN: implementar `KpisDashboard` con `TarjetaKpi`.
+- [x] 3.10 RED: test de `BarrasPorEtapa` que dibuja barras comparativas y promedios por etapa, con `â€”` en promedios `null`.
+- [x] 3.11 GREEN: implementar `BarrasPorEtapa` con `BarraComparativa`.
+- [x] 3.12 RED: test de `TablaDesvios` con las nueve columnas, badge `Plano:`/`Sin plano`, cifras alineadas y desvÃ­o negativo resaltado.
+- [x] 3.13 GREEN: implementar `TablaDesvios` con `Tabla`, `BadgePlano` y `BadgeEstado`.
+- [x] 3.14 RED: test de ordenamiento por cabecera que envÃ­a `ordenarPor`/`orden` (alternando asc/desc) y refleja `aria-sort`.
+- [x] 3.15 GREEN: implementar cabeceras ordenables (botÃ³n en `th`) delegando en la API.
+- [x] 3.16 RED: test de `FiltrosDashboard` con perÃ­odo rotulado `Fecha comprometida` (envÃ­a `fechaDesde`/`fechaHasta`) y estado con `Todas` + cuatro `EstadoSemaforo` agrupados en `optgroup` Activas/Terminadas.
+- [x] 3.17 GREEN: implementar `FiltrosDashboard` con guardia `fechaDesde <= fechaHasta` y aviso inline.
+- [x] 3.18 RED: test de rÃ³tulo/formato del desvÃ­o porcentual (positivo = ahorro, negativo = pÃ©rdida, `null` = `â€”`, sin invertir signo).
+- [x] 3.19 GREEN: implementar el rÃ³tulo `DesvÃ­o %` con leyenda `positivo = ahorro` y colores por token.
+- [x] 3.20 RED: test guardiÃ¡n que verifica que `features/dashboard` no importa `calcular*`, `filaDesvioOp`, `promedioPorEtapa` ni `ordenarFilasDesvio`, y que no usa `any`.
+- [x] 3.21 GREEN: ajustar imports y estilos para satisfacer el guardiÃ¡n (solo type-only de `@velco/domain`).
+- [x] 3.22 TRIANGULATE (â‰¥2 casos): (a) ordenar por `horasReales` asc y desc, (b) KPIs con eficiencia `null`, (c) filtro `Todas` no envÃ­a `estado`.
+- [x] 3.23 REFACTOR: extraer formateadores puramente presentacionales (sin recÃ¡lculo) y limpiar duplicaciÃ³n; suite en verde.
 
 ## 4. Accesibilidad, contrato visual y verificaciÃ³n final
 
-- [ ] 4.1 RED: test de accesibilidad de la tabla (`th` con `scope`, `aria-sort`, botÃ³n de orden focusable) y de la franja decorativa (`aria-hidden`).
-- [ ] 4.2 GREEN: ajustar la tabla y la franja de precauciÃ³n segÃºn el test de accesibilidad.
-- [ ] 4.3 RED: test de contrato visual que verifica `tabular-nums` en cifras, franja amarilla/negra presente en estados vacÃ­o/error y uso de tokens (sin hex en componentes).
-- [ ] 4.4 GREEN: aplicar los ajustes visuales pendientes con tokens y estÃ©tica industrial.
-- [ ] 4.5 TRIANGULATE (â‰¥2 casos): (a) `aria-sort` alterna asc/desc, (b) franja `aria-hidden` en vacÃ­o y error.
-- [ ] 4.6 REFACTOR: consolidar tests duplicados de tokens/estilo; suite en verde.
-- [ ] 4.7 Ejecutar `openspec validate dashboard-ui-y-design-system --strict` y corregir hasta que pase.
-- [ ] 4.8 Ejecutar `npm run typecheck` y `npm run test` del frontend y confirmar ambos en verde.
+- [x] 4.1 RED: test de accesibilidad de la tabla (`th` con `scope`, `aria-sort`, botÃ³n de orden focusable) y de la franja decorativa (`aria-hidden`).
+- [x] 4.2 GREEN: ajustar la tabla y la franja de precauciÃ³n segÃºn el test de accesibilidad.
+- [x] 4.3 RED: test de contrato visual que verifica `tabular-nums` en cifras, franja amarilla/negra presente en estados vacÃ­o/error y uso de tokens (sin hex en componentes).
+- [x] 4.4 GREEN: aplicar los ajustes visuales pendientes con tokens y estÃ©tica industrial.
+- [x] 4.5 TRIANGULATE (â‰¥2 casos): (a) `aria-sort` alterna asc/desc, (b) franja `aria-hidden` en vacÃ­o y error.
+- [x] 4.6 REFACTOR: consolidar tests duplicados de tokens/estilo; suite en verde.
+- [x] 4.7 Ejecutar `openspec validate dashboard-ui-y-design-system --strict` y corregir hasta que pase.
+- [x] 4.8 Ejecutar `npm run typecheck` y `npm run test` del frontend y confirmar ambos en verde.

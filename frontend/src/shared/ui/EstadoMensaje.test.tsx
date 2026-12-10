@@ -21,6 +21,11 @@ describe('EstadoMensaje (2.7-2.8)', () => {
     expect(estado.textContent).toContain('No se pudo cargar el dashboard.');
   });
 
+  it('triangula 4.5b: la franja decorativa es aria-hidden también en error', () => {
+    render(<EstadoMensaje tipo="error" mensaje="Fallo" />);
+    expect(screen.getByTestId('estado-mensaje').querySelector('[aria-hidden="true"]')).not.toBeNull();
+  });
+
   it('renderiza la acción cuando se provee', () => {
     render(<EstadoMensaje tipo="error" mensaje="Fallo de red" accion={<button>Reintentar</button>} />);
     expect(screen.getByRole('button', { name: 'Reintentar' })).toBeDefined();
